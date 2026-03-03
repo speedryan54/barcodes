@@ -1,0 +1,46 @@
+{
+  "state_code": "WI",
+  "state_name": "Wisconsin",
+  "iin": "636031",
+  "aamva_version": 10,
+  "jurisdiction_version": 2,
+  "jurisdiction_subfile": "ZW",
+  "pdf417": {
+    "columns": 19,
+    "security_level": 2,
+    "scale": 3,
+    "ratio": 3,
+    "padding": 10
+  },
+  "dl_fields": [
+    {"id": "DCA", "name": "Vehicle Class",            "type": "select", "options": ["A","B","C","D","M"], "default": "D", "required": true, "sample": "D"},
+    {"id": "DCB", "name": "Restrictions",              "type": "text",   "default": "NONE",  "required": true,  "sample": "NONE"},
+    {"id": "DCD", "name": "Endorsements",              "type": "text",   "default": "NONE",  "required": true,  "sample": "NONE"},
+    {"id": "DBA", "name": "Expiration Date",           "type": "date",   "format": "MMDDYYYY", "required": true, "sample": "07202031"},
+    {"id": "DBD", "name": "Issue Date",                "type": "date",   "format": "MMDDYYYY", "required": true, "sample": "09152023"},
+    {"id": "DDB", "name": "Card Revision Date",        "type": "date",   "format": "MMDDYYYY", "required": false,"sample": "06012023"},
+    {"id": "DCS", "name": "Family Name",               "type": "text",   "required": true, "max_length": 40, "sample": "HARTMANN"},
+    {"id": "DAC", "name": "First Name",                "type": "text",   "required": true, "max_length": 40, "sample": "MARCUS"},
+    {"id": "DAD", "name": "Middle Name",               "type": "text",   "required": false, "sample": "JAMES"},
+    {"id": "DBB", "name": "Date of Birth",             "type": "date",   "format": "MMDDYYYY", "required": true, "sample": "07201995"},
+    {"id": "DBC", "name": "Sex",                       "type": "select", "options": [{"label":"Male","value":"1"},{"label":"Female","value":"2"}], "required": true, "sample": "1"},
+    {"id": "DAY", "name": "Eye Color",                 "type": "select", "options": ["BLK","BLU","BRO","GRY","GRN","HAZ","MAR","PNK","DIC"], "required": true, "sample": "BLU"},
+    {"id": "DAU", "name": "Height",                    "type": "height", "format": "NNN IN", "required": true, "sample": "073 IN"},
+    {"id": "DAG", "name": "Street Address",            "type": "text",   "required": true, "sample": "842 MAPLE RIDGE DR"},
+    {"id": "DAI", "name": "City",                      "type": "text",   "required": true, "sample": "GREEN BAY"},
+    {"id": "DAJ", "name": "State",                     "type": "text",   "default": "WI", "locked": true, "required": true, "sample": "WI"},
+    {"id": "DAK", "name": "Postal Code",               "type": "text",   "required": true, "format": "NNNNNNNNN", "sample": "542019847"},
+    {"id": "DAQ", "name": "License Number",            "type": "text",   "required": true, "sample": "H321-4567-8901-23"},
+    {"id": "DCF", "name": "Document Discriminator",    "type": "text",   "required": true, "sample": "GBTMK2023091510442817"},
+    {"id": "DCG", "name": "Country",                   "type": "text",   "default": "USA", "locked": true, "required": true, "sample": "USA"},
+    {"id": "DCK", "name": "Inventory Control Number",  "type": "text",   "required": false, "sample": "02804005117230481"},
+    {"id": "DDE", "name": "Family Name Truncation",    "type": "select", "options": ["T","N"], "default": "N", "required": true, "sample": "N"},
+    {"id": "DDF", "name": "First Name Truncation",     "type": "select", "options": ["T","N"], "default": "N", "required": true, "sample": "N"},
+    {"id": "DDG", "name": "Middle Name Truncation",    "type": "select", "options": ["T","N"], "default": "N", "required": true, "sample": "N"},
+    {"id": "DDA", "name": "Compliance Type",           "type": "select", "options": ["F","N"], "default": "F", "required": true, "sample": "F"}
+  ],
+  "jurisdiction_fields": [
+    {"id": "ZWA", "name": "WI Jurisdiction Field A",   "type": "text", "required": false, "sample": "47291038562"},
+    {"id": "ZWB", "name": "WI Digital Signature",      "type": "text", "required": false, "sample": "ACADEMIC_PLACEHOLDER"}
+  ]
+}
