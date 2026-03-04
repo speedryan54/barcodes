@@ -1,0 +1,94 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Bradley</last>
+    <first e="DAC">Charles</first>
+    <dob e="DBB">1993-09-14</dob>
+    <sex e="DBC">M</sex>
+    <height e="DAU">5'9"</height>
+    <street e="DAG">220 Kings Point Dr Apt 108</street>
+    <city e="DAI">Sunny Isles Beach</city>
+    <state e="DAJ">FL</state>
+    <postal e="DAK">33160-5309</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">D169441687649</id>
+    <issued e="DBD">2025-02-15</issued>
+    <expires e="DBA">2033-09-14</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636010</issuer>
+    <state name="Issuer Name">Florida</state>
+    <st name="Issuer Name Abbreviated">FL</st>
+    <version name="AAMVA Version Number">09</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="269">
+    <element id="DAQ" name="Customer ID Number">D169441687649
+      </element>
+    <element id="DCS" name="Customer Family Name">BRADLEY
+      </element>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DAC" name="Driver First Name">CHARLES</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>C</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBD" name="Document Issue Date">02152025
+      </element>
+    <element id="DBB" name="Date of Birth">09141993</element>
+    <element id="DBA" name="Document Expiration Date">09142033
+      </element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAU" name="Physical Description - Height">069 I
+N</element>
+    <element id="DAG" name="Address - Street 1">220 KINGS POINT 
+DR APT 108</element>
+    <element id="DAI" name="Address - City">SUNNY ISLES BEACH
+      </element>
+    <element id="DAJ" name="Address - Jurisdiction Code">FL
+      </element>
+    <element id="DAK" name="Address - Postal Code">331605309
+      </element>
+    <element id="DCF" name="Document Discriminator">W76250215714
+8</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DCK" name="Inventory control number">0100409164
+229492</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">05012019
+      </element>
+  </subfile>
+  <subfile designator="ZF" offset="310" length="67">
+    <element id="A" name="Optional field A">
+    </element>
+    <element id="B" name="Optional field B">
+    </element>
+    <element id="C" name="Optional field C">SAFE DRIVER</element
+>
+    <element id="D" name="Optional field D">
+    </element>
+    <element id="E" name="Optional field E">
+    </element>
+    <element id="F" name="Optional field F">
+    </element>
+    <element id="G" name="Optional field G">
+    </element>
+    <element id="H" name="Optional field H">
+    </element>
+    <element id="I" name="Optional field I">
+    </element>
+    <element id="J" name="Optional field J">0226057028</element>
+    <element id="K" name="Optional field K">
+    </element>
+  </subfile>
+</AAMVA>

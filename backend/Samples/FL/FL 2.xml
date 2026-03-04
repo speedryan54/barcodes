@@ -1,0 +1,93 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Padro</last>
+    <first e="DAC">Bessie</first>
+    <dob e="DBB">1992-10-09</dob>
+    <sex e="DBC">F</sex>
+    <height e="DAU">5'6"</height>
+    <street e="DAG">1745 Nw 49TH St</street>
+    <city e="DAI">Miami</city>
+    <state e="DAJ">FL</state>
+    <postal e="DAK">33142-4009</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">M925744303503</id>
+    <issued e="DBD">2021-04-09</issued>
+    <expires e="DBA">2029-10-09</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636010</issuer>
+    <state name="Issuer Name">Florida</state>
+    <st name="Issuer Name Abbreviated">FL</st>
+    <version name="AAMVA Version Number">09</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="243">
+    <element id="DAQ" name="Customer ID Number">M925744303503
+      </element>
+    <element id="DCS" name="Customer Family Name">PADRO</element
+>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DAC" name="Driver First Name">BESSIE</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>C</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBD" name="Document Issue Date">04092021
+      </element>
+    <element id="DBB" name="Date of Birth">10091992</element>
+    <element id="DBA" name="Document Expiration Date">10092029
+      </element>
+    <element id="DBC" name="Physical Description - Sex">2
+      </element>
+    <element id="DAU" name="Physical Description - Height">066 I
+N</element>
+    <element id="DAG" name="Address - Street 1">1745 NW 49TH ST
+      </element>
+    <element id="DAI" name="Address - City">MIAMI</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">FL
+      </element>
+    <element id="DAK" name="Address - Postal Code">331424009
+      </element>
+    <element id="DCF" name="Document Discriminator">G60210409430
+4</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DCK" name="Inventory control number">0100956659
+083032</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">05012019
+      </element>
+  </subfile>
+  <subfile designator="ZF" offset="284" length="67">
+    <element id="A" name="Optional field A">
+    </element>
+    <element id="B" name="Optional field B">
+    </element>
+    <element id="C" name="Optional field C">SAFE DRIVER</element
+>
+    <element id="D" name="Optional field D">
+    </element>
+    <element id="E" name="Optional field E">
+    </element>
+    <element id="F" name="Optional field F">
+    </element>
+    <element id="G" name="Optional field G">
+    </element>
+    <element id="H" name="Optional field H">
+    </element>
+    <element id="I" name="Optional field I">
+    </element>
+    <element id="J" name="Optional field J">0226057028</element>
+    <element id="K" name="Optional field K">
+    </element>
+  </subfile>
+</AAMVA>

@@ -1,0 +1,91 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Worley</last>
+    <first e="DAC">Kristin</first>
+    <dob e="DBB">1989-08-19</dob>
+    <eyes e="DAY">BRO</eyes>
+    <hair e="DAZ">BLK</hair>
+    <sex e="DBC">F</sex>
+    <height e="DAU">5'6"</height>
+    <weight e="DCE">60 - 70 kg (131 - 160 lbs)</weight>
+    <street e="DAG">809 Cedar St</street>
+    <city e="DAI">Greenville</city>
+    <state e="DAJ">AL</state>
+    <postal e="DAK">36037-2335</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">23161860</id>
+    <issued e="DBD">2025-10-18</issued>
+    <expires e="DBA">2029-10-18</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636033</issuer>
+    <state name="Issuer Name">Alabama</state>
+    <st name="Issuer Name Abbreviated">AL</st>
+    <version name="AAMVA Version Number">04</version>
+    <jurver name="Jurisdiction Version Number">03</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="260">
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>D</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBA" name="Document Expiration Date">10182029
+      </element>
+    <element id="DCS" name="Customer Family Name">WORLEY
+      </element>
+    <element id="DAC" name="Driver First Name">KRISTIN</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DBD" name="Document Issue Date">10182025
+      </element>
+    <element id="DBB" name="Date of Birth">08191989</element>
+    <element id="DBC" name="Physical Description - Sex">2
+      </element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAU" name="Physical Description - Height">066 i
+n</element>
+    <element id="DAG" name="Address - Street 1">809 CEDAR ST
+      </element>
+    <element id="DAI" name="Address - City">GREENVILLE</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">AL
+      </element>
+    <element id="DAK" name="Address - Postal Code">360372335
+      </element>
+    <element id="DAQ" name="Customer ID Number">23161860
+      </element>
+    <element id="DCF" name="Document Discriminator">NONE
+      </element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DDE" name="Family name truncation">U</element>
+    <element id="DDF" name="First name truncation">U</element>
+    <element id="DDG" name="Middle name truncation">U</element>
+    <element id="DCE" name="Physical Description - Weight Range"
+>3</element>
+    <element id="DAZ" name="Hair color">BLK</element>
+    <element id="DCK" name="Inventory control number">2316186023
+0702529501</element>
+    <element id="DCJ" name="Audit information">
+    </element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">04262022
+      </element>
+  </subfile>
+  <subfile designator="ZA" offset="301" length="29">
+    <element id="A" name="Optional field A">Y</element>
+    <element id="B" name="Optional field B">N</element>
+    <element id="C" name="Optional field C">
+    </element>
+    <element id="D" name="Optional field D">Y</element>
+    <element id="E" name="Optional field E">
+    </element>
+    <element id="F" name="Optional field F">
+    </element>
+  </subfile>
+</AAMVA>

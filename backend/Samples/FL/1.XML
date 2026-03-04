@@ -1,0 +1,93 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Southwell</last>
+    <first e="DAC">Andrew</first>
+    <dob e="DBB">1997-05-15</dob>
+    <sex e="DBC">M</sex>
+    <height e="DAU">5'9"</height>
+    <street e="DAG">11908 Rose Harbor Dr</street>
+    <city e="DAI">Tampa</city>
+    <state e="DAJ">FL</state>
+    <postal e="DAK">33032-5131</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">N422983225435</id>
+    <issued e="DBD">2021-10-04</issued>
+    <expires e="DBA">2029-05-15</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636010</issuer>
+    <state name="Issuer Name">Florida</state>
+    <st name="Issuer Name Abbreviated">FL</st>
+    <version name="AAMVA Version Number">09</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="252">
+    <element id="DAQ" name="Customer ID Number">N422983225435
+      </element>
+    <element id="DCS" name="Customer Family Name">SOUTHWELL
+      </element>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DAC" name="Driver First Name">ANDREW</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>E</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBD" name="Document Issue Date">10042021
+      </element>
+    <element id="DBB" name="Date of Birth">05151997</element>
+    <element id="DBA" name="Document Expiration Date">05152029
+      </element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAU" name="Physical Description - Height">069 I
+N</element>
+    <element id="DAG" name="Address - Street 1">11908 ROSE HARBO
+R DR</element>
+    <element id="DAI" name="Address - City">TAMPA</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">FL
+      </element>
+    <element id="DAK" name="Address - Postal Code">330325131
+      </element>
+    <element id="DCF" name="Document Discriminator">A07211004172
+9</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DCK" name="Inventory control number">0100314467
+905182</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">05012019
+      </element>
+  </subfile>
+  <subfile designator="ZF" offset="293" length="67">
+    <element id="A" name="Optional field A">
+    </element>
+    <element id="B" name="Optional field B">
+    </element>
+    <element id="C" name="Optional field C">SAFE DRIVER</element
+>
+    <element id="D" name="Optional field D">
+    </element>
+    <element id="E" name="Optional field E">
+    </element>
+    <element id="F" name="Optional field F">
+    </element>
+    <element id="G" name="Optional field G">
+    </element>
+    <element id="H" name="Optional field H">
+    </element>
+    <element id="I" name="Optional field I">
+    </element>
+    <element id="J" name="Optional field J">0226057028</element>
+    <element id="K" name="Optional field K">
+    </element>
+  </subfile>
+</AAMVA>

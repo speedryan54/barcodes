@@ -1,0 +1,392 @@
+{
+    "state_code": "TX",
+    "state_name": "Texas",
+    "iin": "636015",
+    "aamva_version": 9,
+    "jurisdiction_version": 0,
+    "jurisdiction_subfile": "ZT",
+    "pdf417": {
+        "columns": 19,
+        "security_level": 2,
+        "scale": 3,
+        "ratio": 3
+    },
+    "_auto_computed": {
+        "DAJ": "TX",
+        "DCG": "USA",
+        "DDA": "F",
+        "DDB": "02232020",
+        "ZTA": "N"
+    },
+    "_field_order_dl": [
+        "DCA",
+        "DCB",
+        "DCD",
+        "DBA",
+        "DCS",
+        "DDE",
+        "DAC",
+        "DDF",
+        "DAD",
+        "DDG",
+        "DBD",
+        "DBB",
+        "DBC",
+        "DAY",
+        "DAU",
+        "DAG",
+        "DAI",
+        "DAJ",
+        "DAK",
+        "DAQ",
+        "DCF",
+        "DCG",
+        "DAZ",
+        "DCK",
+        "DCL",
+        "DDA",
+        "DDB",
+        "DAW"
+    ],
+    "_field_order_zt": [
+        "A"
+    ],
+    "user_fields": [
+        {
+            "id": "DAQ",
+            "name": "DL Number",
+            "type": "text",
+            "required": true,
+            "max_length": 8
+        },
+        {
+            "id": "DAC",
+            "name": "First name",
+            "type": "text",
+            "required": true,
+            "max_length": 40
+        },
+        {
+            "id": "DCS",
+            "name": "Last name",
+            "type": "text",
+            "required": true,
+            "max_length": 40
+        },
+        {
+            "id": "DAD",
+            "name": "Middle name",
+            "type": "text",
+            "required": false,
+            "max_length": 40
+        },
+        {
+            "id": "DAG",
+            "name": "Address",
+            "type": "text",
+            "required": true
+        },
+        {
+            "id": "DAI",
+            "name": "City",
+            "type": "text",
+            "required": true
+        },
+        {
+            "id": "DAK",
+            "name": "Zip code",
+            "type": "text",
+            "required": true
+        },
+        {
+            "id": "DCA",
+            "name": "DL Class",
+            "type": "select",
+            "options": [
+                {
+                    "label": "A",
+                    "value": "A"
+                },
+                {
+                    "label": "B",
+                    "value": "B"
+                },
+                {
+                    "label": "C",
+                    "value": "C"
+                },
+                {
+                    "label": "M",
+                    "value": "M"
+                }
+            ],
+            "default": "C",
+            "required": true
+        },
+        {
+            "id": "DBC",
+            "name": "Sex",
+            "type": "select",
+            "options": [
+                {
+                    "label": "M",
+                    "value": "1"
+                },
+                {
+                    "label": "F",
+                    "value": "2"
+                }
+            ],
+            "required": true,
+            "default": "1"
+        },
+        {
+            "id": "ZTA",
+            "name": "Donor",
+            "type": "select",
+            "options": [
+                {
+                    "label": "No",
+                    "value": "N"
+                },
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                }
+            ],
+            "default": "N"
+        },
+        {
+            "id": "DBB",
+            "name": "Birth date",
+            "type": "date",
+            "format": "MMDDYYYY",
+            "required": true
+        },
+        {
+            "id": "DBD",
+            "name": "Issue date",
+            "type": "date",
+            "format": "MMDDYYYY",
+            "required": true
+        },
+        {
+            "id": "DBA",
+            "name": "Expiry date",
+            "type": "date",
+            "format": "MMDDYYYY",
+            "required": true
+        },
+        {
+            "id": "DCF",
+            "name": "DD",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DCK",
+            "name": "ICN",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DCB",
+            "name": "Restrictions",
+            "type": "text",
+            "default": "NONE",
+            "required": true
+        },
+        {
+            "id": "DCD",
+            "name": "Endorsement",
+            "type": "text",
+            "default": "NONE",
+            "required": true
+        },
+        {
+            "id": "DAU",
+            "name": "Height (in.)",
+            "type": "height",
+            "format": "NNN IN",
+            "required": true
+        },
+        {
+            "id": "DAW",
+            "name": "Weight (lb.)",
+            "type": "text",
+            "required": true
+        },
+        {
+            "id": "DAY",
+            "name": "Eye (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLU (Blue)",
+                    "value": "BLU"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "GRN (Green)",
+                    "value": "GRN"
+                },
+                {
+                    "label": "HAZ (Hazel)",
+                    "value": "HAZ"
+                },
+                {
+                    "label": "MAR (Maroon)",
+                    "value": "MAR"
+                },
+                {
+                    "label": "PNK (Pink)",
+                    "value": "PNK"
+                },
+                {
+                    "label": "DIC (Dichromatic)",
+                    "value": "DIC"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "default": "BRO",
+            "required": true
+        },
+        {
+            "id": "DAZ",
+            "name": "Hair (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BAL (Bald)",
+                    "value": "BAL"
+                },
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLN (Blond)",
+                    "value": "BLN"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "RED (Red/Auburn)",
+                    "value": "RED"
+                },
+                {
+                    "label": "SDY (Sandy)",
+                    "value": "SDY"
+                },
+                {
+                    "label": "WHI (White)",
+                    "value": "WHI"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "default": "BLK",
+            "required": true
+        },
+        {
+            "id": "DCL",
+            "name": "Race (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "Alaskan or American Indian",
+                    "value": "AI"
+                },
+                {
+                    "label": "Asian or Pacific Islander",
+                    "value": "AP"
+                },
+                {
+                    "label": "Black",
+                    "value": "BK"
+                },
+                {
+                    "label": "Hispanic Origin",
+                    "value": "H"
+                },
+                {
+                    "label": "Non-hispanic",
+                    "value": "NH"
+                },
+                {
+                    "label": "Unknown",
+                    "value": "U"
+                },
+                {
+                    "label": "White",
+                    "value": "W"
+                }
+            ],
+            "default": "U",
+            "required": true
+        },
+        {
+            "id": "DCU",
+            "name": "Name Suffix",
+            "type": "select",
+            "options": [
+                {
+                    "label": "NONE",
+                    "value": "NONE"
+                },
+                {
+                    "label": "JR",
+                    "value": "JR"
+                },
+                {
+                    "label": "SR",
+                    "value": "SR"
+                },
+                {
+                    "label": "I",
+                    "value": "I"
+                },
+                {
+                    "label": "II",
+                    "value": "II"
+                },
+                {
+                    "label": "III",
+                    "value": "III"
+                },
+                {
+                    "label": "IV",
+                    "value": "IV"
+                },
+                {
+                    "label": "V",
+                    "value": "V"
+                }
+            ],
+            "default": "NONE",
+            "required": false
+        }
+    ]
+}

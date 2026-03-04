@@ -1,0 +1,91 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Shonie</last>
+    <first e="DAC">Swain</first>
+    <dob e="DBB">1988-07-17</dob>
+    <eyes e="DAY">BRO</eyes>
+    <hair e="DAZ">BLK</hair>
+    <sex e="DBC">F</sex>
+    <height e="DAU">5'7"</height>
+    <weight e="DCE">46 - 59 kg (101 - 130 lbs)</weight>
+    <street e="DAG">600 South Broadway Avenue</street>
+    <city e="DAI">Sylacauga</city>
+    <state e="DAJ">AL</state>
+    <postal e="DAK">35150-3051</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">86793386</id>
+    <issued e="DBD">2023-08-10</issued>
+    <expires e="DBA">2027-08-10</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636033</issuer>
+    <state name="Issuer Name">Alabama</state>
+    <st name="Issuer Name Abbreviated">AL</st>
+    <version name="AAMVA Version Number">04</version>
+    <jurver name="Jurisdiction Version Number">03</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="270">
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>D</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBA" name="Document Expiration Date">08102027
+      </element>
+    <element id="DCS" name="Customer Family Name">SHONIE
+      </element>
+    <element id="DAC" name="Driver First Name">SWAIN</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DBD" name="Document Issue Date">08102023
+      </element>
+    <element id="DBB" name="Date of Birth">07171988</element>
+    <element id="DBC" name="Physical Description - Sex">2
+      </element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAU" name="Physical Description - Height">067 i
+n</element>
+    <element id="DAG" name="Address - Street 1">600 SOUTH BROADW
+AY AVENUE</element>
+    <element id="DAI" name="Address - City">SYLACAUGA</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">AL
+      </element>
+    <element id="DAK" name="Address - Postal Code">351503051
+      </element>
+    <element id="DAQ" name="Customer ID Number">86793386
+      </element>
+    <element id="DCF" name="Document Discriminator">NONE
+      </element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DDE" name="Family name truncation">U</element>
+    <element id="DDF" name="First name truncation">U</element>
+    <element id="DDG" name="Middle name truncation">U</element>
+    <element id="DCE" name="Physical Description - Weight Range"
+>2</element>
+    <element id="DAZ" name="Hair color">BLK</element>
+    <element id="DCK" name="Inventory control number">8679338667
+0542322601</element>
+    <element id="DCJ" name="Audit information">
+    </element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">04262022
+      </element>
+  </subfile>
+  <subfile designator="ZA" offset="311" length="29">
+    <element id="A" name="Optional field A">Y</element>
+    <element id="B" name="Optional field B">N</element>
+    <element id="C" name="Optional field C">
+    </element>
+    <element id="D" name="Optional field D">Y</element>
+    <element id="E" name="Optional field E">
+    </element>
+    <element id="F" name="Optional field F">
+    </element>
+  </subfile>
+</AAMVA>

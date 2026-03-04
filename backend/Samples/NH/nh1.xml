@@ -1,0 +1,76 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Moore</last>
+    <first e="DAC">Kimberly</first>
+    <middle e="DAD">Christopher</middle>
+    <dob e="DBB">1993-02-14</dob>
+    <eyes e="DAY">BRO</eyes>
+    <sex e="DBC">M</sex>
+    <height e="DAU">5'9"</height>
+    <street e="DAG">14 Auburn St</street>
+    <city e="DAI">Nashua</city>
+    <state e="DAJ">NH</state>
+    <postal e="DAK">03064-2616</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">NHL19899613</id>
+    <issued e="DBD">2025-08-02</issued>
+    <expires e="DBA">2030-02-14</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636039</issuer>
+    <state name="Issuer Name">New Hampshire</state>
+    <st name="Issuer Name Abbreviated">NH</st>
+    <version name="AAMVA Version Number">10</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">01</entries>
+  </head>
+  <subfile designator="DL" offset="31" length="250">
+    <element id="DAQ" name="Customer ID Number">NHL19899613
+      </element>
+    <element id="DCS" name="Customer Family Name">MOORE</element
+>
+    <element id="DDE" name="Family name truncation">U</element>
+    <element id="DAC" name="Driver First Name">KIMBERLY</element
+>
+    <element id="DDF" name="First name truncation">U</element>
+    <element id="DAD" name="Driver Middle Name or Initial">CHRIS
+TOPHER</element>
+    <element id="DDG" name="Middle name truncation">U</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>D</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBD" name="Document Issue Date">08022025
+      </element>
+    <element id="DBB" name="Date of Birth">02141993</element>
+    <element id="DBA" name="Document Expiration Date">02142030
+      </element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAU" name="Physical Description - Height">069 i
+n</element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAG" name="Address - Street 1">14 AUBURN ST
+      </element>
+    <element id="DAH" name="Address - Street 2">NONE</element>
+    <element id="DAI" name="Address - City">NASHUA</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">NH
+      </element>
+    <element id="DAK" name="Address - Postal Code">030642616
+      </element>
+    <element id="DCF" name="Document Discriminator">01805604
+      </element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DCK" name="Inventory control number">01805604
+      </element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">08302024
+      </element>
+  </subfile>
+</AAMVA>

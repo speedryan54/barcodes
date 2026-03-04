@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { fetchStateSchema, fetchStateSample, StateConfig, CompileResult } from "@/lib/api";
 import WIForm from "@/components/WIForm";
+import TXForm from "@/components/TXForm";
 import DynamicForm from "@/components/DynamicForm";
 import BarcodePreview from "@/components/BarcodePreview";
 
@@ -34,13 +35,13 @@ export default function CompilePage() {
         }, 100);
     };
 
-    // States that have the new compact form
-    const hasCompactForm = (code: string) => ["WI"].includes(code);
+    // States that have custom compact forms
+    const hasCompactForm = (code: string) => ["WI", "TX"].includes(code);
 
     return (
-        <main className="min-h-screen bg-slate-100">
+        <main className="min-h-screen bg-slate-950 text-white">
             {/* Dark header */}
-            <div className="border-b border-slate-800 bg-slate-900 sticky top-0 z-10">
+            <div className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-sm sticky top-0 z-10">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex items-center gap-3">
                     <button id="back-btn" onClick={() => router.push("/")}
                         className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition mr-2">
@@ -83,10 +84,14 @@ export default function CompilePage() {
                     <div className="space-y-6">
                         {/* Form */}
                         {hasCompactForm(stateCode) ? (
-                            <WIForm config={config} initialData={sampleData} onResult={onResult} />
+                            stateCode === "TX" ? (
+                                <TXForm config={config} initialData={sampleData} onResult={onResult} />
+                            ) : (
+                                <WIForm config={config} initialData={sampleData} onResult={onResult} />
+                            )
                         ) : (
-                            <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
-                                <h2 className="text-base font-bold text-slate-800 mb-4">AAMVA Field Data</h2>
+                            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-sm">
+                                <h2 className="text-base font-bold text-white mb-4">AAMVA Field Data</h2>
                                 <DynamicForm config={config} initialData={sampleData} onResult={onResult} />
                             </div>
                         )}
@@ -94,13 +99,13 @@ export default function CompilePage() {
                         {/* Barcode output */}
                         <div id="barcode-output">
                             {result ? (
-                                <div className="rounded-xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
-                                    <h2 className="text-base font-bold text-slate-800">Generated Barcode</h2>
+                                <div className="rounded-xl bg-slate-900 border border-slate-800 p-6 shadow-sm space-y-4">
+                                    <h2 className="text-base font-bold text-white">Generated Barcode</h2>
                                     <BarcodePreview result={result} />
                                 </div>
                             ) : (
-                                <div className="rounded-xl bg-white border border-slate-200 p-8 text-center text-slate-400 text-sm">
-                                    Fill in the form above and click <strong>Create</strong> to generate the PDF417 barcode.
+                                <div className="rounded-xl bg-slate-900 border border-slate-800 p-8 text-center text-slate-400 text-sm">
+                                    Fill in the form above and click <strong className="text-white">Create</strong> to generate the PDF417 barcode.
                                 </div>
                             )}
                         </div>

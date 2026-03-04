@@ -1,0 +1,85 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Campbell</last>
+    <first e="DAC">Jeanine</first>
+    <dob e="DBB">1986-07-29</dob>
+    <eyes e="DAY">BRO</eyes>
+    <sex e="DBC">F</sex>
+    <height e="DAU">5'10"</height>
+    <weight e="DAW">157</weight>
+    <street e="DAG">2851 S King Dr</street>
+    <city e="DAI">Chicago</city>
+    <state e="DAJ">IL</state>
+    <postal e="DAK">60616-0000</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">C96688441997</id>
+    <issued e="DBD">2022-08-13</issued>
+    <expires e="DBA">2026-07-29</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636035</issuer>
+    <state name="Issuer Name">Illinois</state>
+    <st name="Issuer Name Abbreviated">IL</st>
+    <version name="AAMVA Version Number">08</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="269">
+    <element id="DAQ" name="Customer ID Number">C96688441997
+      </element>
+    <element id="DCS" name="Customer Family Name">CAMPBELL
+      </element>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DAC" name="Driver First Name">JEANINE</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>D</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBD" name="Document Issue Date">08132022
+      </element>
+    <element id="DBB" name="Date of Birth">07291986</element>
+    <element id="DBA" name="Document Expiration Date">07292026
+      </element>
+    <element id="DBC" name="Physical Description - Sex">2
+      </element>
+    <element id="DAU" name="Physical Description - Height">070 i
+n</element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAG" name="Address - Street 1">2851 S KING DR
+      </element>
+    <element id="DAI" name="Address - City">CHICAGO</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">IL
+      </element>
+    <element id="DAK" name="Address - Postal Code">606160000
+      </element>
+    <element id="DCF" name="Document Discriminator">20220813486M
+Y3391</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DAW" name="Physical Description - Weight">157
+      </element>
+    <element id="DCK" name="Inventory control number">C966884419
+97ILU0JX01</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">09172015
+      </element>
+  </subfile>
+  <subfile designator="ZI" offset="310" length="21">
+    <element id="A" name="Optional field A">ORG</element>
+    <element id="B" name="Optional field B">
+    </element>
+    <element id="C" name="Optional field C">
+    </element>
+    <element id="D" name="Optional field D">
+    </element>
+  </subfile>
+</AAMVA>

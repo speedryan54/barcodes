@@ -1,0 +1,81 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Vallier</last>
+    <first e="DAC">Bonnie</first>
+    <middle e="DAD">Lee</middle>
+    <dob e="DBB">2003-04-16</dob>
+    <eyes e="DAY">BRO</eyes>
+    <sex e="DBC">M</sex>
+    <height e="DAU">5'9"</height>
+    <street e="DAG">13 N 4TH Ave</street>
+    <city e="DAI">Winneconne</city>
+    <state e="DAJ">WI</state>
+    <postal e="DAK">54986-9722</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">V460-0720-3136-00</id>
+    <issued e="DBD">2025-02-18</issued>
+    <expires e="DBA">2033-04-16</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636031</issuer>
+    <state name="Issuer Name">Wisconsin</state>
+    <st name="Issuer Name Abbreviated">WI</st>
+    <version name="AAMVA Version Number">10</version>
+    <jurver name="Jurisdiction Version Number">02</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="265">
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>D</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBA" name="Document Expiration Date">04162033
+      </element>
+    <element id="DCS" name="Customer Family Name">VALLIER
+      </element>
+    <element id="DAC" name="Driver First Name">BONNIE</element>
+    <element id="DAD" name="Driver Middle Name or Initial">LEE
+      </element>
+    <element id="DBD" name="Document Issue Date">02182025
+      </element>
+    <element id="DBB" name="Date of Birth">04162003</element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAU" name="Physical Description - Height">069 I
+N</element>
+    <element id="DAG" name="Address - Street 1">13 N 4TH AVE
+      </element>
+    <element id="DAI" name="Address - City">WINNECONNE</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">WI
+      </element>
+    <element id="DAK" name="Address - Postal Code">549869722
+      </element>
+    <element id="DAQ" name="Customer ID Number">V460-0720-3136-0
+0</element>
+    <element id="DCF" name="Document Discriminator">OTVMT2025021
+810339559</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCK" name="Inventory control number">0130100266
+330231</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">06012023
+      </element>
+  </subfile>
+  <subfile designator="ZW" offset="306" length="111">
+    <element id="A" name="Optional field A">36360849918</element
+>
+    <element id="B" name="Optional field B">u&gt;hT57@_5I0oD3@KN
+2N##"O3(a531rJ;nM(F7^B.8i'24WZn7Rr.8HOAa1b!JLSq@m8$c[%O^RGG+54ON
+TTa%225YL</element>
+  </subfile>
+</AAMVA>

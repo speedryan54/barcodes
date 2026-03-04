@@ -33,10 +33,10 @@ def _get_compute(config: dict[str, Any]):
         if state_code == "WI":
             from .compute import compute_fields as wi_compute
             return wi_compute
+        elif state_code == "TX":
+            from .compute_tx import compute_fields as tx_compute
+            return tx_compute
         # Future states: add elif blocks here
-        # elif state_code == "CA":
-        #     from .compute_ca import compute_fields as ca_compute
-        #     return ca_compute
     except ImportError:
         pass
     return None

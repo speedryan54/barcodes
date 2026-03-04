@@ -1,0 +1,125 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Schall</last>
+    <first e="DAC">Tina</first>
+    <dob e="DBB">1986-08-30</dob>
+    <eyes e="DAY">BRO</eyes>
+    <hair e="DAZ">BLK</hair>
+    <sex e="DBC">F</sex>
+    <height e="DAU">5'9"</height>
+    <weight e="DAW">169</weight>
+    <weight e="DAX">076</weight>
+    <weight e="DCE">71 - 86 kg (161 - 190 lbs)</weight>
+    <street e="DAG">45915 Sand Ridge Rd</street>
+    <city e="DAI">Racine</city>
+    <state e="DAJ">OH</state>
+    <postal e="DAK">45771-9791</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">VS611712</id>
+    <issued e="DBD">2024-06-23</issued>
+    <expires e="DBA">2028-08-30</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636023</issuer>
+    <state name="Issuer Name">Ohio</state>
+    <st name="Issuer Name Abbreviated">OH</st>
+    <version name="AAMVA Version Number">09</version>
+    <jurver name="Jurisdiction Version Number">01</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="313">
+    <element id="DBA" name="Document Expiration Date">08302028
+      </element>
+    <element id="DCS" name="Customer Family Name">SCHALL
+      </element>
+    <element id="DAC" name="Driver First Name">TINA</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DBD" name="Document Issue Date">06232024
+      </element>
+    <element id="DBB" name="Date of Birth">08301986</element>
+    <element id="DBC" name="Physical Description - Sex">2
+      </element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAU" name="Physical Description - Height">069 i
+n</element>
+    <element id="DAG" name="Address - Street 1">45915 SAND RIDGE
+ RD</element>
+    <element id="DAI" name="Address - City">RACINE</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">OH
+      </element>
+    <element id="DAK" name="Address - Postal Code">457719791
+      </element>
+    <element id="DAQ" name="Customer ID Number">VS611712
+      </element>
+    <element id="DCF" name="Document Discriminator">056069260
+      </element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DAZ" name="Hair color">BLK</element>
+    <element id="DCI" name="Place of birth">OHIO</element>
+    <element id="DCJ" name="Audit information">
+    </element>
+    <element id="DCU" name="Name Suffix">
+    </element>
+    <element id="DCE" name="Physical Description - Weight Range"
+>4</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">07012018
+      </element>
+    <element id="DDC" name="HAZMAT Endorsement Expiration Date">
+    </element>
+    <element id="DAW" name="Physical Description - Weight">169
+      </element>
+    <element id="DDL" name="Veteran Indicator">
+    </element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>D</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DAH" name="Address - Street 2">
+    </element>
+    <element id="DCK" name="Inventory control number">O99789170
+      </element>
+    <element id="DCN" name="Standard endorsement code">
+    </element>
+    <element id="DCO" name="Standard restriction code">
+    </element>
+    <element id="DAX" name="Weight (KG)">076</element>
+    <element id="DDH" name="Under 18 Until">
+    </element>
+    <element id="DDI" name="Under 19 Until">
+    </element>
+    <element id="DDJ" name="Under 21 Until">
+    </element>
+  </subfile>
+  <subfile designator="ZO" offset="354" length="57">
+    <element id="A" name="Optional field A">N</element>
+    <element id="B" name="Optional field B">N</element>
+    <element id="E" name="Optional field E">08302028</element>
+    <element id="C" name="Optional field C">
+    </element>
+    <element id="D" name="Optional field D">
+    </element>
+    <element id="F" name="Optional field F">
+    </element>
+    <element id="G" name="Optional field G">
+    </element>
+    <element id="H" name="Optional field H">
+    </element>
+    <element id="I" name="Optional field I">
+    </element>
+    <element id="K" name="Optional field K">
+    </element>
+    <element id="L" name="Optional field L">
+    </element>
+  </subfile>
+</AAMVA>

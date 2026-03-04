@@ -1,0 +1,93 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Dufresne</last>
+    <first e="DAC">Shane</first>
+    <middle e="DAD">Michael</middle>
+    <dob e="DBB">1980-04-08</dob>
+    <eyes e="DAY">BRO</eyes>
+    <sex e="DBC">M</sex>
+    <height e="DAU">5'9"</height>
+    <weight e="DAW">169</weight>
+    <street e="DAG">2416 Brynlyn Woods Dr Ne</street>
+    <city e="DAI">Conyers</city>
+    <state e="DAJ">GA</state>
+    <postal e="DAK">30013-1426</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">035009431</id>
+    <issued e="DBD">2025-03-02</issued>
+    <expires e="DBA">2033-04-08</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636055</issuer>
+    <state name="Issuer Name">Georgia</state>
+    <st name="Issuer Name Abbreviated">GA</st>
+    <version name="AAMVA Version Number">09</version>
+    <jurver name="Jurisdiction Version Number">01</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="269">
+    <element id="DAQ" name="Customer ID Number">035009431
+      </element>
+    <element id="DCS" name="Customer Family Name">DUFRESNE
+      </element>
+    <element id="DDE" name="Family name truncation">U</element>
+    <element id="DAC" name="Driver First Name">SHANE</element>
+    <element id="DDF" name="First name truncation">U</element>
+    <element id="DAD" name="Driver Middle Name or Initial">MICHA
+EL</element>
+    <element id="DDG" name="Middle name truncation">U</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>C</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBD" name="Document Issue Date">03022025
+      </element>
+    <element id="DBB" name="Date of Birth">04081980</element>
+    <element id="DBA" name="Document Expiration Date">04082033
+      </element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAU" name="Physical Description - Height">069 i
+n</element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAG" name="Address - Street 1">2416 BRYNLYN WOO
+DS DR NE</element>
+    <element id="DAI" name="Address - City">CONYERS</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">GA
+      </element>
+    <element id="DAK" name="Address - Postal Code">30013-1426
+      </element>
+    <element id="DCF" name="Document Discriminator">540752132450
+030463</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DCK" name="Inventory control number">1000344432
+9</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">01022019
+      </element>
+    <element id="DAW" name="Physical Description - Weight">169
+      </element>
+  </subfile>
+  <subfile designator="ZG" offset="310" length="128">
+    <element id="A" name="Optional field A">N</element>
+    <element id="B" name="Optional field B">N</element>
+    <element id="D" name="Optional field D">GWINNETT</element>
+    <element id="E" name="Optional field E">Y</element>
+    <element id="F" name="Optional field F">54075213245</element
+>
+    <element id="G" name="Optional field G">8638069400000
+      </element>
+    <element id="H" name="Optional field H">INT</element>
+    <element id="I" name="Optional field I">2416 BRYNLYN WOODS D
+R NE</element>
+    <element id="J" name="Optional field J">CONYERS</element>
+    <element id="K" name="Optional field K">GA</element>
+    <element id="L" name="Optional field L">30013-1426</element>
+  </subfile>
+</AAMVA>

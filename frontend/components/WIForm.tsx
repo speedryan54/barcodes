@@ -52,14 +52,22 @@ export default function WIForm({ config, initialData, onResult }: Props) {
 
   // ── Field renderers ────────────────────────────────────────────────────────
   const base = (id: string, extra = "") =>
-    `w-full px-3 py-2 rounded border text-sm bg-white text-slate-800 placeholder-slate-400
-     focus:outline-none focus:ring-2 focus:ring-blue-400 transition
-     ${errors[id] ? "border-red-400" : "border-slate-300"} ${extra}`;
+    `w-full px-3 py-2 rounded border text-sm bg-slate-800/50 text-white placeholder-slate-500
+     focus:outline-none focus:ring-2 focus:ring-blue-500 transition
+     ${errors[id] ? "border-red-500/50 focus:ring-red-500" : "border-slate-700 focus:border-slate-600"} ${extra}`;
 
   const lbl = (f: WIField) => (
-    <label className="block text-xs text-slate-500 mb-1">
-      {f.label}
-      {f.hint && <span className="text-slate-400 ml-1">({f.hint})</span>}
+    <label className="block text-xs font-medium text-slate-300 mb-1.5 flex items-center justify-between">
+      <span>
+        {f.label}
+        {f.hint && <span className="text-slate-500 ml-1 font-normal">({f.hint})</span>}
+      </span>
+      {/* Computed indicator purely visual for WI forms matching the interface style */}
+      {f.id === "DCF" || f.id === "DCK" ? (
+        <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+      ) : null}
     </label>
   );
 
@@ -87,7 +95,7 @@ export default function WIForm({ config, initialData, onResult }: Props) {
             className={base(f.id, "max-w-[90px]")}
           />
           {inches > 0 && (
-            <span className="text-xs text-slate-500 bg-slate-100 px-2 py-1.5 rounded border border-slate-200 whitespace-nowrap">
+            <span className="text-xs text-slate-400 bg-slate-800 px-2 py-1.5 rounded border border-slate-700 whitespace-nowrap">
               ≈ {cm} cm
             </span>
           )}
@@ -119,7 +127,7 @@ export default function WIForm({ config, initialData, onResult }: Props) {
   const get = (id: string) => fields.find((f) => f.id === id);
 
   return (
-    <form onSubmit={onSubmit} className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+    <form onSubmit={onSubmit} className="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl space-y-5 text-left">
       {/* Row 1: DL Number | Last name | First name | Middle name */}
       <div className="grid grid-cols-4 gap-4">
         {field(get("DAQ")!)}
@@ -156,16 +164,16 @@ export default function WIForm({ config, initialData, onResult }: Props) {
       </div>
 
       {globalErr && (
-        <div className="rounded bg-red-50 border border-red-200 p-3 text-xs text-red-600 whitespace-pre-line">
+        <div className="rounded bg-red-900/40 border border-red-500/50 p-3 text-xs text-red-300 whitespace-pre-line">
           {globalErr}
         </div>
       )}
 
       {/* Create button */}
-      <div className="flex justify-center pt-2">
+      <div className="flex justify-center pt-4">
         <button id="compile-btn" type="submit" disabled={loading}
-          className="px-10 py-2.5 rounded bg-blue-500 hover:bg-blue-600 disabled:opacity-50
-                     text-white font-semibold text-sm tracking-wide transition shadow-md
+          className="px-10 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50
+                     text-white font-bold text-sm tracking-wide transition shadow-lg shadow-indigo-500/20
                      flex items-center gap-2">
           {loading ? (
             <>

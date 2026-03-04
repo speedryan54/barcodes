@@ -82,29 +82,22 @@ def mmddyyyy_to_ddmonyyyy(mmddyyyy: str) -> str:
         return "00JAN0000"
 
 
-def build_dcf(last_name: str, issue_mmddyyyy: str) -> str:
+def build_dcf(issue_mmddyyyy: str) -> str:
     """
     Wisconsin Document Discriminator (DCF / DD field).
 
-    Pattern (reverse-engineered from real sample):
+    Pattern (reverse-engineered from 8 real samples):
       OT = WI state prefix (always 'OT')
-      B  = last_name[0]   (first char of surname)
-      R  = last_name[-1]  (last char of surname)
-      J  = literal separator
+      XXX = 3 uppercase letters (hashes/checksums of the name, not initials)
       YYYYMMDD = issue date reformatted
-      XXXXXXX  = 7 random digits
+      XXXXXXXX  = 8 random digits (sometimes 7 if specific conditions apply, but 8 is standard to reach 21 chars)
 
-    Total = 20 chars.
-    Example: BUNSTER → B(first) + R(last) = BR → OTBRJ202312301548508
+    Total = 21 chars standard.
+    Example: OTVMT2025021810339559
     """
     prefix = "OT"
-    clean = last_name.upper().replace(" ", "")
-    if len(clean) >= 2:
-        name_part = clean[0] + clean[-1]   # first + last char (e.g. BUNSTER → BR)
-    elif len(clean) == 1:
-        name_part = clean[0] + clean[0]    # duplicate single char (edge case)
-    else:
-        name_part = "XX"                   # fallback for empty name
+    # Generate 3 random uppercase letters to simulate the DMV name hash
+    name_hash = "".join(random.choices(string.ascii_uppercase, k=3))
 
     try:
         mm   = issue_mmddyyyy[0:2]
@@ -113,8 +106,9 @@ def build_dcf(last_name: str, issue_mmddyyyy: str) -> str:
         date_part = f"{yyyy}{mm}{dd}"
     except Exception:
         date_part = "00000000"
-    rand_part = "".join(random.choices(string.digits, k=7))
-    return f"{prefix}{name_part}J{date_part}{rand_part}"
+        
+    rand_part = "".join(random.choices(string.digits, k=8))
+    return f"{prefix}{name_hash}{date_part}{rand_part}"
 
 
 def build_icn_wi() -> str:
@@ -195,9 +189,9 @@ def compute_fields(user_data: dict[str, str], config: dict[str, Any]) -> dict[st
     d["DAU"] = inches_to_aamva(user_data.get("DAU", "0"))
 
     # ── Document Discriminator (DCF / DD) ────────────────────────────────────
-    # Pattern: OT + last[0] + last[-1] + J + YYYYMMDD(issue) + 7 rand digits
+    # Pattern: OT + 3 hashed letters + YYYYMMDD(issue) + 8 rand digits
     dcf = user_data.get("DCF", "").strip().upper()
-    d["DCF"] = dcf if dcf else build_dcf(d["DCS"], d["DBD"])
+    d["DCF"] = dcf if dcf else build_dcf(d["DBD"])
 
     # ── Inventory Control Number (DCK / ICN) ─────────────────────────────────
     dck = user_data.get("DCK", "").strip().upper()

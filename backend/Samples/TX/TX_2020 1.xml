@@ -1,0 +1,82 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Honeycutt</last>
+    <first e="DAC">Bria</first>
+    <dob e="DBB">1992-10-01</dob>
+    <eyes e="DAY">BRO</eyes>
+    <hair e="DAZ">BLK</hair>
+    <sex e="DBC">F</sex>
+    <height e="DAU">5'7"</height>
+    <weight e="DAW">166</weight>
+    <street e="DAG">4700 Wenda St</street>
+    <city e="DAI">Houston</city>
+    <state e="DAJ">TX</state>
+    <postal e="DAK">77033-4156</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">74878059</id>
+    <issued e="DBD">2021-04-21</issued>
+    <expires e="DBA">2027-10-01</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636015</issuer>
+    <state name="Issuer Name">Texas</state>
+    <st name="Issuer Name Abbreviated">TX</st>
+    <version name="AAMVA Version Number">09</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="268">
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>C</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBA" name="Document Expiration Date">10012027
+      </element>
+    <element id="DCS" name="Customer Family Name">HONEYCUTT
+      </element>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DAC" name="Driver First Name">BRIA</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DAD" name="Driver Middle Name or Initial">NONE
+      </element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DBD" name="Document Issue Date">04212021
+      </element>
+    <element id="DBB" name="Date of Birth">10011992</element>
+    <element id="DBC" name="Physical Description - Sex">2
+      </element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAU" name="Physical Description - Height">067 i
+n</element>
+    <element id="DAG" name="Address - Street 1">4700 WENDA ST
+      </element>
+    <element id="DAI" name="Address - City">HOUSTON</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">TX
+      </element>
+    <element id="DAK" name="Address - Postal Code">770334156
+      </element>
+    <element id="DAQ" name="Customer ID Number">74878059
+      </element>
+    <element id="DCF" name="Document Discriminator">006291800452
+01211484</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DAZ" name="Hair color">BLK</element>
+    <element id="DCK" name="Inventory control number">1000040073
+8</element>
+    <element id="DCL" name="Race / ethnicity">BK</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">02232020
+      </element>
+    <element id="DAW" name="Physical Description - Weight">166
+      </element>
+  </subfile>
+  <subfile designator="ZT" offset="309" length="7">
+    <element id="A" name="Optional field A">N</element>
+  </subfile>
+</AAMVA>
