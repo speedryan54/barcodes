@@ -10,7 +10,7 @@ interface Props {
 }
 
 type WIField = {
-  id: string; label: string; type: string;
+  id: string; name: string; type: string;
   required?: boolean; placeholder?: string; hint?: string;
   options?: { label: string; value: string }[];
   default?: string; min?: number; max?: number;
@@ -59,7 +59,7 @@ export default function WIForm({ config, initialData, onResult }: Props) {
   const lbl = (f: WIField) => (
     <label className="block text-xs font-medium text-slate-300 mb-1.5 flex items-center justify-between">
       <span>
-        {f.label}
+        {f.name}
         {f.hint && <span className="text-slate-500 ml-1 font-normal">({f.hint})</span>}
       </span>
       {/* Computed indicator purely visual for WI forms matching the interface style */}
