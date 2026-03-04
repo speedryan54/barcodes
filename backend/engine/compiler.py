@@ -1,8 +1,7 @@
 """
 Unified AAMVA Barcode Compiler
 
-Single entry point that orchestrates:
-  validate → build AAMVA string → encode PDF417 → render SVG/PNG
+Pipeline: user_data → compute_fields → build_aamva → encode PDF417 → render SVG/PNG
 """
 
 from dataclasses import dataclass
@@ -15,7 +14,6 @@ from .pdf417_renderer import encode_pdf417, render_svg, render_png_base64, rende
 
 @dataclass
 class CompileResult:
-    """Result of barcode compilation."""
     state_code: str
     state_name: str
     raw_aamva: str
@@ -25,6 +23,25 @@ class CompileResult:
     barcode_height: int
 
 
+def _get_compute(config: dict[str, Any]):
+    """
+    Return the compute module for this state if one exists,
+    otherwise return None (falls back to using user data directly).
+    """
+    state_code = config.get("state_code", "")
+    try:
+        if state_code == "WI":
+            from .compute import compute_fields as wi_compute
+            return wi_compute
+        # Future states: add elif blocks here
+        # elif state_code == "CA":
+        #     from .compute_ca import compute_fields as ca_compute
+        #     return ca_compute
+    except ImportError:
+        pass
+    return None
+
+
 def compile_barcode(
     state_code: str,
     field_data: dict[str, str],
@@ -32,36 +49,36 @@ def compile_barcode(
     skip_validation: bool = False,
 ) -> CompileResult:
     """
-    Full compilation pipeline: validate → build → encode → render.
-
-    Args:
-        state_code: e.g. "WI"
-        field_data: dict mapping element IDs to values
-        config: state config dict
-        skip_validation: if True, skip field validation (for batch/testing)
-
-    Returns:
-        CompileResult with SVG, PNG base64, raw string, and metadata.
-
-    Raises:
-        ValidationError: if validation fails
+    Full compilation pipeline:
+      1. Compute/derive all auto fields
+      2. Validate (optional)
+      3. Build AAMVA raw string
+      4. Encode PDF417
+      5. Render SVG + PNG
     """
-    # Step 1: Validate
-    if not skip_validation:
+    # Step 1: Auto-compute derived fields
+    compute_fn = _get_compute(config)
+    if compute_fn:
+        computed_data = compute_fn(field_data, config)
+    else:
+        # Legacy: use user data directly (for old-style configs)
+        computed_data = dict(field_data)
+
+    # Step 2: Validate user inputs
+    if not skip_validation and not compute_fn:
+        # Only validate old-style configs (new configs validate via user_fields)
         errors = validate(field_data, config)
         if errors:
             raise ValidationError(errors)
 
-    # Step 2: Build AAMVA raw string
-    raw = build_aamva_string(field_data, config)
+    # Step 3: Build AAMVA raw string
+    raw = build_aamva_string(computed_data, config)
 
-    # Step 3: Encode PDF417
+    # Step 4: Encode PDF417
     codes = encode_pdf417(raw, config)
 
-    # Step 4: Get barcode dimensions
-    bc_w, bc_h = pdf417gen_barcode_size(codes, config)
-
-    # Step 5: Render outputs
+    # Step 5: Get dimensions, render
+    bc_w, bc_h = _barcode_size_px(codes, config)
     svg = render_svg(codes, config)
     png_b64 = render_png_base64(codes, config)
 
@@ -80,19 +97,17 @@ def compile_barcode_png_bytes(
     field_data: dict[str, str],
     config: dict[str, Any],
 ) -> bytes:
-    """Compile and return raw PNG bytes (for file download endpoint)."""
-    raw = build_aamva_string(field_data, config)
+    compute_fn = _get_compute(config)
+    computed_data = compute_fn(field_data, config) if compute_fn else dict(field_data)
+    raw = build_aamva_string(computed_data, config)
     codes = encode_pdf417(raw, config)
     return render_png_bytes(codes, config)
 
 
-def pdf417gen_barcode_size(codes: list, config: dict[str, Any]) -> tuple[int, int]:
-    """Get rendered barcode pixel dimensions."""
+def _barcode_size_px(codes: list, config: dict[str, Any]) -> tuple[int, int]:
     import pdf417gen.rendering as rendering
-
     pdf_cfg = config.get("pdf417", {})
     scale = pdf_cfg.get("scale", 3)
     ratio = pdf_cfg.get("ratio", 3)
-
     w, h = rendering.barcode_size(codes)
     return w * scale, h * scale * ratio

@@ -1,0 +1,81 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Bunster</last>
+    <first e="DAC">Joseph</first>
+    <middle e="DAD">10DEC1996BUSTERJOSEPH10DEC2031</middle>
+    <dob e="DBB">1996-12-10</dob>
+    <eyes e="DAY">BRO</eyes>
+    <sex e="DBC">M</sex>
+    <height e="DAU">5'6"</height>
+    <street e="DAG">3040 North 83RD Street</street>
+    <city e="DAI">Milwaukee</city>
+    <state e="DAJ">WI</state>
+    <postal e="DAK">53222-4826</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">B523-4809-6450-00</id>
+    <issued e="DBD">2023-12-30</issued>
+    <expires e="DBA">2031-12-10</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636031</issuer>
+    <state name="Issuer Name">Wisconsin</state>
+    <st name="Issuer Name Abbreviated">WI</st>
+    <version name="AAMVA Version Number">10</version>
+    <jurver name="Jurisdiction Version Number">02</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="301">
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>D</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBA" name="Document Expiration Date">12102031
+      </element>
+    <element id="DCS" name="Customer Family Name">BUNSTER
+      </element>
+    <element id="DAC" name="Driver First Name">JOSEPH</element>
+    <element id="DAD" name="Driver Middle Name or Initial">10DEC
+1996BUSTERJOSEPH10DEC2031</element>
+    <element id="DBD" name="Document Issue Date">12302023
+      </element>
+    <element id="DBB" name="Date of Birth">12101996</element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAU" name="Physical Description - Height">066 I
+N</element>
+    <element id="DAG" name="Address - Street 1">3040 NORTH 83RD 
+STREET</element>
+    <element id="DAI" name="Address - City">MILWAUKEE</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">WI
+      </element>
+    <element id="DAK" name="Address - Postal Code">532224826
+      </element>
+    <element id="DAQ" name="Customer ID Number">B523-4809-6450-0
+0</element>
+    <element id="DCF" name="Document Discriminator">OTBRJ2023123
+015485080</element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCK" name="Inventory control number">0130100164
+711986</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">06012023
+      </element>
+  </subfile>
+  <subfile designator="ZW" offset="342" length="111">
+    <element id="A" name="Optional field A">36360849918</element
+>
+    <element id="B" name="Optional field B">u&gt;hT57@_5I0oD3@KN
+2N##"O3(a531rJ;nM(F7^B.8i'24WZn7Rr.8HOAa1b!JLSq@m8$c[%O^RGG+54ON
+TTa%225YL</element>
+  </subfile>
+</AAMVA>

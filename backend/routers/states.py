@@ -54,14 +54,22 @@ def get_state_sample(state_code: str):
     if config is None:
         raise HTTPException(status_code=404, detail=f"State '{state_code.upper()}' not found")
 
-    # Build sample data from defaults in the config
     sample: dict[str, str] = {}
-    for field_def in config.get("dl_fields", []) + config.get("jurisdiction_fields", []):
-        fid = field_def["id"]
-        default = field_def.get("default", "")
-        sample_val = field_def.get("sample", default)
-        if sample_val:
-            sample[fid] = str(sample_val)
+
+    # New-style: user_fields list
+    for field_def in config.get("user_fields", []):
+        fid = field_def.get("id", "")
+        val = field_def.get("default", "") or field_def.get("placeholder", "")
+        if val and fid:
+            sample[fid] = str(val)
+
+    # Legacy: dl_fields + jurisdiction_fields
+    if not sample:
+        for field_def in config.get("dl_fields", []) + config.get("jurisdiction_fields", []):
+            fid = field_def.get("id", "")
+            val = field_def.get("default", "") or field_def.get("sample", "")
+            if val and fid:
+                sample[fid] = str(val)
 
     return {
         "state_code": state_code.upper(),

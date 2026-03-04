@@ -12,35 +12,243 @@
     "ratio": 3,
     "padding": 10
   },
-  "dl_fields": [
-    {"id": "DCA", "name": "Vehicle Class",            "type": "select", "options": ["A","B","C","D","M"], "default": "D", "required": true, "sample": "D"},
-    {"id": "DCB", "name": "Restrictions",              "type": "text",   "default": "NONE",  "required": true,  "sample": "NONE"},
-    {"id": "DCD", "name": "Endorsements",              "type": "text",   "default": "NONE",  "required": true,  "sample": "NONE"},
-    {"id": "DBA", "name": "Expiration Date",           "type": "date",   "format": "MMDDYYYY", "required": true, "sample": "07202031"},
-    {"id": "DBD", "name": "Issue Date",                "type": "date",   "format": "MMDDYYYY", "required": true, "sample": "09152023"},
-    {"id": "DDB", "name": "Card Revision Date",        "type": "date",   "format": "MMDDYYYY", "required": false,"sample": "06012023"},
-    {"id": "DCS", "name": "Family Name",               "type": "text",   "required": true, "max_length": 40, "sample": "HARTMANN"},
-    {"id": "DAC", "name": "First Name",                "type": "text",   "required": true, "max_length": 40, "sample": "MARCUS"},
-    {"id": "DAD", "name": "Middle Name",               "type": "text",   "required": false, "sample": "JAMES"},
-    {"id": "DBB", "name": "Date of Birth",             "type": "date",   "format": "MMDDYYYY", "required": true, "sample": "07201995"},
-    {"id": "DBC", "name": "Sex",                       "type": "select", "options": [{"label":"Male","value":"1"},{"label":"Female","value":"2"}], "required": true, "sample": "1"},
-    {"id": "DAY", "name": "Eye Color",                 "type": "select", "options": ["BLK","BLU","BRO","GRY","GRN","HAZ","MAR","PNK","DIC"], "required": true, "sample": "BLU"},
-    {"id": "DAU", "name": "Height",                    "type": "height", "format": "NNN IN", "required": true, "sample": "073 IN"},
-    {"id": "DAG", "name": "Street Address",            "type": "text",   "required": true, "sample": "842 MAPLE RIDGE DR"},
-    {"id": "DAI", "name": "City",                      "type": "text",   "required": true, "sample": "GREEN BAY"},
-    {"id": "DAJ", "name": "State",                     "type": "text",   "default": "WI", "locked": true, "required": true, "sample": "WI"},
-    {"id": "DAK", "name": "Postal Code",               "type": "text",   "required": true, "format": "NNNNNNNNN", "sample": "542019847"},
-    {"id": "DAQ", "name": "License Number",            "type": "text",   "required": true, "sample": "H321-4567-8901-23"},
-    {"id": "DCF", "name": "Document Discriminator",    "type": "text",   "required": true, "sample": "GBTMK2023091510442817"},
-    {"id": "DCG", "name": "Country",                   "type": "text",   "default": "USA", "locked": true, "required": true, "sample": "USA"},
-    {"id": "DCK", "name": "Inventory Control Number",  "type": "text",   "required": false, "sample": "02804005117230481"},
-    {"id": "DDE", "name": "Family Name Truncation",    "type": "select", "options": ["T","N"], "default": "N", "required": true, "sample": "N"},
-    {"id": "DDF", "name": "First Name Truncation",     "type": "select", "options": ["T","N"], "default": "N", "required": true, "sample": "N"},
-    {"id": "DDG", "name": "Middle Name Truncation",    "type": "select", "options": ["T","N"], "default": "N", "required": true, "sample": "N"},
-    {"id": "DDA", "name": "Compliance Type",           "type": "select", "options": ["F","N"], "default": "F", "required": true, "sample": "F"}
+  "user_fields": [
+    {
+      "id": "DAQ",
+      "label": "DL Number",
+      "type": "text",
+      "required": true,
+      "placeholder": "D000-4607-0015-00"
+    },
+    {
+      "id": "DCS",
+      "label": "Last Name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Doe"
+    },
+    {
+      "id": "DAC",
+      "label": "First Name",
+      "type": "text",
+      "required": true,
+      "placeholder": "John"
+    },
+    {
+      "id": "DAD",
+      "label": "Middle Name",
+      "type": "text",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "id": "DAG",
+      "label": "Address",
+      "type": "text",
+      "required": true,
+      "placeholder": "W169N10741 Redwood Ln"
+    },
+    {
+      "id": "DAI",
+      "label": "City",
+      "type": "text",
+      "required": true,
+      "placeholder": "Germantown"
+    },
+    {
+      "id": "DAK",
+      "label": "Zip Code",
+      "type": "text",
+      "required": true,
+      "placeholder": "530223971"
+    },
+    {
+      "id": "DCA",
+      "label": "DL Class",
+      "type": "text",
+      "required": true,
+      "placeholder": "D",
+      "default": "D"
+    },
+    {
+      "id": "DBC",
+      "label": "Sex",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "label": "M",
+          "value": "1"
+        },
+        {
+          "label": "F",
+          "value": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "id": "_donor",
+      "label": "Donor",
+      "type": "select",
+      "required": false,
+      "options": [
+        {
+          "label": "No",
+          "value": "N"
+        },
+        {
+          "label": "Yes",
+          "value": "Y"
+        }
+      ],
+      "default": "N"
+    },
+    {
+      "id": "DBB",
+      "label": "Birth Date",
+      "type": "text",
+      "required": true,
+      "placeholder": "01151970",
+      "hint": "MMDDYYYY"
+    },
+    {
+      "id": "DBD",
+      "label": "Issue Date",
+      "type": "text",
+      "required": true,
+      "placeholder": "08262020",
+      "hint": "MMDDYYYY"
+    },
+    {
+      "id": "DBA",
+      "label": "Expiry Date",
+      "type": "text",
+      "required": true,
+      "placeholder": "01152028",
+      "hint": "MMDDYYYY"
+    },
+    {
+      "id": "DCK",
+      "label": "ICN",
+      "type": "text",
+      "required": false,
+      "placeholder": "auto"
+    },
+    {
+      "id": "DCF",
+      "label": "DD",
+      "type": "text",
+      "required": false,
+      "placeholder": "auto"
+    },
+    {
+      "id": "DCB",
+      "label": "Restrictions",
+      "type": "text",
+      "required": true,
+      "placeholder": "NONE",
+      "default": "NONE"
+    },
+    {
+      "id": "DCD",
+      "label": "Endorsement",
+      "type": "text",
+      "required": true,
+      "placeholder": "NONE",
+      "default": "NONE"
+    },
+    {
+      "id": "DAU",
+      "label": "Height (in.)",
+      "type": "number",
+      "required": true,
+      "placeholder": "69",
+      "min": 48,
+      "max": 96
+    },
+    {
+      "id": "DAY",
+      "label": "Eye (ANSI D-20)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "label": "BLK (Black)",
+          "value": "BLK"
+        },
+        {
+          "label": "BLU (Blue)",
+          "value": "BLU"
+        },
+        {
+          "label": "BRO (Brown)",
+          "value": "BRO"
+        },
+        {
+          "label": "GRY (Gray)",
+          "value": "GRY"
+        },
+        {
+          "label": "GRN (Green)",
+          "value": "GRN"
+        },
+        {
+          "label": "HAZ (Hazel)",
+          "value": "HAZ"
+        },
+        {
+          "label": "MAR (Maroon)",
+          "value": "MAR"
+        },
+        {
+          "label": "PNK (Pink)",
+          "value": "PNK"
+        },
+        {
+          "label": "DIC (Dichromatic)",
+          "value": "DIC"
+        }
+      ],
+      "default": "BRO"
+    }
   ],
-  "jurisdiction_fields": [
-    {"id": "ZWA", "name": "WI Jurisdiction Field A",   "type": "text", "required": false, "sample": "47291038562"},
-    {"id": "ZWB", "name": "WI Digital Signature",      "type": "text", "required": false, "sample": "ACADEMIC_PLACEHOLDER"}
-  ]
+  "_field_order_dl": [
+    "DCA",
+    "DCB",
+    "DCD",
+    "DBA",
+    "DCS",
+    "DAC",
+    "DAD",
+    "DBD",
+    "DBB",
+    "DBC",
+    "DAY",
+    "DAU",
+    "DAG",
+    "DAI",
+    "DAJ",
+    "DAK",
+    "DAQ",
+    "DCF",
+    "DCG",
+    "DDE",
+    "DDF",
+    "DDG",
+    "DCK",
+    "DDA",
+    "DDB"
+  ],
+  "_field_order_zw": [
+    "ZWA",
+    "ZWB"
+  ],
+  "_auto_computed": {
+    "DAJ": "WI",
+    "DCG": "USA",
+    "DDA": "F",
+    "DDB": "06012023",
+    "ZWA": "36360849918"
+  }
 }
