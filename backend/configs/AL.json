@@ -1,0 +1,368 @@
+{
+    "state_code": "AL",
+    "state_name": "Alabama",
+    "iin": "636033",
+    "aamva_version": 4,
+    "jurisdiction_version": 3,
+    "jurisdiction_subfile": "ZA",
+    "pdf417": {
+        "columns": 21,
+        "security_level": 5
+    },
+    "_field_order_dl": [
+        "DCA",
+        "DCB",
+        "DCD",
+        "DBA",
+        "DCS",
+        "DAC",
+        "DAD",
+        "DBD",
+        "DBB",
+        "DBC",
+        "DAY",
+        "DAU",
+        "DAG",
+        "DAI",
+        "DAJ",
+        "DAK",
+        "DAQ",
+        "DCF",
+        "DCG",
+        "DDE",
+        "DDF",
+        "DDG",
+        "DCE",
+        "DAZ",
+        "DCK",
+        "DCJ",
+        "DDA",
+        "DDB"
+    ],
+    "_field_order_za": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+    ],
+    "user_fields": [
+        {
+            "id": "DAC",
+            "name": "First name",
+            "type": "text",
+            "required": true,
+            "default": "John"
+        },
+        {
+            "id": "DCS",
+            "name": "Last name",
+            "type": "text",
+            "required": true,
+            "default": "Doe"
+        },
+        {
+            "id": "DAD",
+            "name": "Middle name",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DAQ",
+            "name": "DL Number",
+            "type": "text",
+            "placeholder": "50764683",
+            "required": true
+        },
+        {
+            "id": "DAG",
+            "name": "Address",
+            "type": "text",
+            "required": true,
+            "default": "3704 3RD PL NE"
+        },
+        {
+            "id": "DAI",
+            "name": "City",
+            "type": "text",
+            "required": true,
+            "default": "Center Point"
+        },
+        {
+            "id": "DAK",
+            "name": "Zip code",
+            "type": "text",
+            "required": true,
+            "default": "352151400"
+        },
+        {
+            "id": "DCA",
+            "name": "DL Class",
+            "type": "text",
+            "required": true,
+            "default": "D"
+        },
+        {
+            "id": "DBC",
+            "name": "Sex",
+            "type": "select",
+            "options": [
+                {
+                    "label": "M",
+                    "value": "1"
+                },
+                {
+                    "label": "F",
+                    "value": "2"
+                }
+            ],
+            "required": true,
+            "default": "1"
+        },
+        {
+            "id": "_donor",
+            "name": "Donor",
+            "type": "select",
+            "options": [
+                {
+                    "label": "No",
+                    "value": "N"
+                },
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                }
+            ],
+            "required": false,
+            "default": "N"
+        },
+        {
+            "id": "DBB",
+            "name": "Birth date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "01151970"
+        },
+        {
+            "id": "DBD",
+            "name": "Issue date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "08262023"
+        },
+        {
+            "id": "DBA",
+            "name": "Expiry date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "08262027"
+        },
+        {
+            "id": "DCF",
+            "name": "DD",
+            "type": "text",
+            "required": false,
+            "placeholder": "NONE",
+            "default": "NONE"
+        },
+        {
+            "id": "DCK",
+            "name": "ICN",
+            "type": "text",
+            "required": false,
+            "placeholder": "50764683783372324201",
+            "default": "50764683783372324201"
+        },
+        {
+            "id": "DCB",
+            "name": "Restrictions",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DCD",
+            "name": "Endorsement",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DAU",
+            "name": "Height (in.)",
+            "type": "height",
+            "min": 24,
+            "max": 96,
+            "required": true,
+            "default": "69"
+        },
+        {
+            "id": "DCE",
+            "name": "Weight Range",
+            "type": "select",
+            "options": [
+                {
+                    "label": "== Select ==",
+                    "value": ""
+                },
+                {
+                    "label": "Up to 31 kg (Up to 70 lbs)",
+                    "value": "0"
+                },
+                {
+                    "label": "32 - 45 kg (71 - 100 lbs)",
+                    "value": "1"
+                },
+                {
+                    "label": "46 - 59 kg (101 - 130 lbs)",
+                    "value": "2"
+                },
+                {
+                    "label": "60 - 70 kg (131 - 160 lbs)",
+                    "value": "3"
+                },
+                {
+                    "label": "71 - 86 kg (161 - 190 lbs)",
+                    "value": "4"
+                },
+                {
+                    "label": "87 - 100 kg (191 - 220 lbs)",
+                    "value": "5"
+                },
+                {
+                    "label": "101 - 113 kg (221 - 250 lbs)",
+                    "value": "6"
+                },
+                {
+                    "label": "114 - 127 kg (251 - 280 lbs)",
+                    "value": "7"
+                },
+                {
+                    "label": "128 - 145 kg (281 - 320 lbs)",
+                    "value": "8"
+                },
+                {
+                    "label": "146+ kg (321+ lbs)",
+                    "value": "9"
+                }
+            ],
+            "required": false,
+            "default": ""
+        },
+        {
+            "id": "DAY",
+            "name": "Eye (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLU (Blue)",
+                    "value": "BLU"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "GRN (Green)",
+                    "value": "GRN"
+                },
+                {
+                    "label": "HAZ (Hazel)",
+                    "value": "HAZ"
+                },
+                {
+                    "label": "MAR (Maroon)",
+                    "value": "MAR"
+                },
+                {
+                    "label": "PNK (Pink)",
+                    "value": "PNK"
+                },
+                {
+                    "label": "DIC (Dichromatic)",
+                    "value": "DIC"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "required": true,
+            "default": "BRO"
+        },
+        {
+            "id": "DAZ",
+            "name": "Hair (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BAL (Bald)",
+                    "value": "BAL"
+                },
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLN (Blond)",
+                    "value": "BLN"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "RED (Red)",
+                    "value": "RED"
+                },
+                {
+                    "label": "SDY (Sandy)",
+                    "value": "SDY"
+                },
+                {
+                    "label": "WHI (White)",
+                    "value": "WHI"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "required": false,
+            "default": "BRO"
+        },
+        {
+            "id": "_real_id",
+            "name": "Is REAL ID",
+            "type": "select",
+            "options": [
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                },
+                {
+                    "label": "No",
+                    "value": "N"
+                }
+            ],
+            "required": true,
+            "default": "Y"
+        }
+    ]
+}
