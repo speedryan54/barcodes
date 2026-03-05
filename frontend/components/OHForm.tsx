@@ -19,7 +19,7 @@ export default function OHForm({ config, initialData, onResult }: OHFormProps) {
             setFormData(initialData);
         } else {
             const defaults: Record<string, string> = {};
-            config.user_fields.forEach(f => {
+            (config.user_fields || []).forEach((f: any) => {
                 if (f.default !== undefined) defaults[f.id] = f.default;
             });
             setFormData(defaults);
@@ -44,14 +44,14 @@ export default function OHForm({ config, initialData, onResult }: OHFormProps) {
         }
     };
 
-    const getField = (id: string) => config.user_fields.find(f => f.id === id);
+    const getField = (id: string) => (config.user_fields || []).find((f: any) => f.id === id);
 
     const lbl = (id: string) => {
         const f = getField(id);
         if (!f) return id;
         return (
             <label className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">
-                {f.name}
+                {f.label || f.name || id}
             </label>
         );
     };
@@ -69,7 +69,7 @@ export default function OHForm({ config, initialData, onResult }: OHFormProps) {
                     value={val}
                     onChange={(e) => handleChange(id, e.target.value)}
                 >
-                    {f.options?.map(opt => (
+                    {f.options?.map((opt: any) => (
                         <option key={opt.value} value={opt.value}>{opt.label}</option>
                     ))}
                 </select>
@@ -82,7 +82,7 @@ export default function OHForm({ config, initialData, onResult }: OHFormProps) {
                 className={inputClasses}
                 value={val}
                 onChange={(e) => handleChange(id, e.target.value)}
-                placeholder={placeholder || f?.name || ""}
+                placeholder={placeholder || f?.label || f?.name || ""}
                 maxLength={f?.max_length}
             />
         );

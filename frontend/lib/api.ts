@@ -36,6 +36,19 @@ export interface StateConfig {
   pdf417: { columns: number; security_level: number; scale: number; ratio: number };
   dl_fields: FieldDef[];
   jurisdiction_fields: FieldDef[];
+  // user_fields is used by custom state forms (OH, PA, TX, WI)
+  user_fields?: Array<{
+    id: string;
+    name?: string;
+    label?: string;
+    type: string;
+    required?: boolean;
+    placeholder?: string;
+    hint?: string;
+    default?: string;
+    max_length?: number;
+    options?: Array<{ label: string; value: string }>;
+  }>;
 }
 
 export interface CompileResult {
