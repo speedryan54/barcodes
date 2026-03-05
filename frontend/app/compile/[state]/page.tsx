@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { fetchStateSchema, fetchStateSample, StateConfig, CompileResult } from "@/lib/api";
 import WIForm from "@/components/WIForm";
 import TXForm from "@/components/TXForm";
+import PAForm from "@/components/PAForm";
 import DynamicForm from "@/components/DynamicForm";
 import BarcodePreview from "@/components/BarcodePreview";
 
@@ -36,7 +37,7 @@ export default function CompilePage() {
     };
 
     // States that have custom compact forms
-    const hasCompactForm = (code: string) => ["WI", "TX"].includes(code);
+    const hasCompactForm = (code: string) => ["WI", "TX", "PA"].includes(code);
 
     return (
         <main className="min-h-screen bg-slate-950 text-white">
@@ -86,6 +87,8 @@ export default function CompilePage() {
                         {hasCompactForm(stateCode) ? (
                             stateCode === "TX" ? (
                                 <TXForm config={config} initialData={sampleData} onResult={onResult} />
+                            ) : stateCode === "PA" ? (
+                                <PAForm config={config} initialData={sampleData} onResult={onResult} />
                             ) : (
                                 <WIForm config={config} initialData={sampleData} onResult={onResult} />
                             )

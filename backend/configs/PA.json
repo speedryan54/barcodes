@@ -1,0 +1,295 @@
+{
+    "state_code": "PA",
+    "state_name": "Pennsylvania",
+    "iin": "636025",
+    "aamva_version": 10,
+    "jurisdiction_version": 0,
+    "jurisdiction_subfile": "ZP",
+    "pdf417": {
+        "columns": 11,
+        "security_level": 5,
+        "scale": 3,
+        "ratio": 3
+    },
+    "_auto_computed": {
+        "DAJ": "PA",
+        "DCG": "USA",
+        "DDB": "03252022",
+        "ZPD": "NONE"
+    },
+    "_field_order_dl": [
+        "DAQ",
+        "DCS",
+        "DDE",
+        "DAC",
+        "DDF",
+        "DAD",
+        "DDG",
+        "DCA",
+        "DCB",
+        "DCD",
+        "DBD",
+        "DBB",
+        "DBA",
+        "DBC",
+        "DAU",
+        "DAY",
+        "DAG",
+        "DAI",
+        "DAJ",
+        "DAK",
+        "DCF",
+        "DCG",
+        "DCK",
+        "DDA",
+        "DDB"
+    ],
+    "_field_order_zp": [
+        "A",
+        "B",
+        "C",
+        "D"
+    ],
+    "user_fields": [
+        {
+            "id": "DAQ",
+            "name": "DL Number",
+            "type": "text",
+            "required": true,
+            "max_length": 8
+        },
+        {
+            "id": "DAC",
+            "name": "First name",
+            "type": "text",
+            "required": true,
+            "max_length": 40
+        },
+        {
+            "id": "DCS",
+            "name": "Last name",
+            "type": "text",
+            "required": true,
+            "max_length": 40
+        },
+        {
+            "id": "DAD",
+            "name": "Middle name",
+            "type": "text",
+            "required": false,
+            "max_length": 40
+        },
+        {
+            "id": "DAG",
+            "name": "Address",
+            "type": "text",
+            "required": true,
+            "max_length": 40
+        },
+        {
+            "id": "DAI",
+            "name": "City",
+            "type": "text",
+            "required": true,
+            "max_length": 40
+        },
+        {
+            "id": "DAK",
+            "name": "Zip code",
+            "type": "text",
+            "required": true,
+            "max_length": 11
+        },
+        {
+            "id": "DCA",
+            "name": "DL Class",
+            "type": "select",
+            "options": [
+                {
+                    "label": "A",
+                    "value": "A"
+                },
+                {
+                    "label": "B",
+                    "value": "B"
+                },
+                {
+                    "label": "C",
+                    "value": "C"
+                },
+                {
+                    "label": "M",
+                    "value": "M"
+                }
+            ],
+            "default": "C",
+            "required": true
+        },
+        {
+            "id": "DBC",
+            "name": "Sex",
+            "type": "select",
+            "options": [
+                {
+                    "label": "M",
+                    "value": "1"
+                },
+                {
+                    "label": "F",
+                    "value": "2"
+                }
+            ],
+            "required": true,
+            "default": "1"
+        },
+        {
+            "id": "DBB",
+            "name": "Birth date",
+            "type": "date",
+            "format": "MMDDYYYY",
+            "required": true
+        },
+        {
+            "id": "DBD",
+            "name": "Issue date",
+            "type": "date",
+            "format": "MMDDYYYY",
+            "required": true
+        },
+        {
+            "id": "DBA",
+            "name": "Expiry date",
+            "type": "date",
+            "format": "MMDDYYYY",
+            "required": true
+        },
+        {
+            "id": "DCF",
+            "name": "DD",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DCK",
+            "name": "ICN",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DCB",
+            "name": "Restrictions",
+            "type": "text",
+            "default": "NONE",
+            "required": true
+        },
+        {
+            "id": "DCD",
+            "name": "Endorsement",
+            "type": "text",
+            "default": "NONE",
+            "required": true
+        },
+        {
+            "id": "DAU",
+            "name": "Height (in.)",
+            "type": "height",
+            "format": "NNN IN",
+            "required": true
+        },
+        {
+            "id": "DAY",
+            "name": "Eye (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLU (Blue)",
+                    "value": "BLU"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "GRN (Green)",
+                    "value": "GRN"
+                },
+                {
+                    "label": "HAZ (Hazel)",
+                    "value": "HAZ"
+                },
+                {
+                    "label": "MAR (Maroon)",
+                    "value": "MAR"
+                },
+                {
+                    "label": "PNK (Pink)",
+                    "value": "PNK"
+                },
+                {
+                    "label": "DIC (Dichromatic)",
+                    "value": "DIC"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "default": "BRO",
+            "required": true
+        },
+        {
+            "id": "DDA",
+            "name": "Is REAL ID",
+            "type": "select",
+            "options": [
+                {
+                    "label": "No",
+                    "value": "N"
+                },
+                {
+                    "label": "Yes",
+                    "value": "F"
+                }
+            ],
+            "default": "F",
+            "required": true
+        },
+        {
+            "id": "_weight",
+            "name": "<Weight (lb.)",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "_donor",
+            "name": "Donor",
+            "type": "select",
+            "options": [
+                {
+                    "label": "No",
+                    "value": ""
+                },
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                }
+            ],
+            "default": ""
+        },
+        {
+            "id": "ZPB",
+            "name": "Dups",
+            "type": "text",
+            "default": "00",
+            "required": true
+        }
+    ]
+}
