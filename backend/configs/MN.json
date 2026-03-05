@@ -1,0 +1,264 @@
+{
+    "state_code": "MN",
+    "state_name": "Minnesota",
+    "iin": "636038",
+    "aamva_version": 9,
+    "jurisdiction_version": 0,
+    "jurisdiction_subfile": "ZM",
+    "pdf417": {
+        "columns": 21,
+        "security_level": 5
+    },
+    "_field_order_dl": [
+        "DAQ",
+        "DCS",
+        "DDE",
+        "DAC",
+        "DDF",
+        "DAD",
+        "DDG",
+        "DCA",
+        "DCB",
+        "DCD",
+        "DBD",
+        "DBB",
+        "DBA",
+        "DBC",
+        "DAU",
+        "DAY",
+        "DAG",
+        "DAI",
+        "DAJ",
+        "DAK",
+        "DCF",
+        "DCG",
+        "DAW",
+        "DAH",
+        "DCK",
+        "DDA",
+        "DDB"
+    ],
+    "_field_order_zm": [
+        "A",
+        "B"
+    ],
+    "user_fields": [
+        {
+            "id": "DAQ",
+            "name": "DL Number",
+            "type": "text",
+            "placeholder": "T403223261033",
+            "required": true
+        },
+        {
+            "id": "DAC",
+            "name": "First name",
+            "type": "text",
+            "required": true,
+            "default": "John"
+        },
+        {
+            "id": "DCS",
+            "name": "Last name",
+            "type": "text",
+            "required": true,
+            "default": "Doe"
+        },
+        {
+            "id": "DAD",
+            "name": "Middle name",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DAG",
+            "name": "Address",
+            "type": "text",
+            "required": true,
+            "default": "4102 Beaver Dam Rd"
+        },
+        {
+            "id": "DAI",
+            "name": "City",
+            "type": "text",
+            "required": true,
+            "default": "Eagan"
+        },
+        {
+            "id": "DAK",
+            "name": "Zip code",
+            "type": "text",
+            "required": true,
+            "default": "551222123"
+        },
+        {
+            "id": "DCA",
+            "name": "DL Class",
+            "type": "text",
+            "required": true,
+            "default": "D"
+        },
+        {
+            "id": "DBC",
+            "name": "Sex",
+            "type": "select",
+            "options": [
+                {
+                    "label": "M",
+                    "value": "1"
+                },
+                {
+                    "label": "F",
+                    "value": "2"
+                }
+            ],
+            "required": true,
+            "default": "1"
+        },
+        {
+            "id": "_donor",
+            "name": "Donor",
+            "type": "select",
+            "options": [
+                {
+                    "label": "No",
+                    "value": "N"
+                },
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                }
+            ],
+            "required": false,
+            "default": "N"
+        },
+        {
+            "id": "DBB",
+            "name": "Birth date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "01151970"
+        },
+        {
+            "id": "DBD",
+            "name": "Issue date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "08262020"
+        },
+        {
+            "id": "DBA",
+            "name": "Expiry date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "01152024"
+        },
+        {
+            "id": "DCK",
+            "name": "ICN",
+            "type": "text",
+            "required": false,
+            "placeholder": "T4032232610330124301",
+            "default": "T4032232610330124301"
+        },
+        {
+            "id": "DCF",
+            "name": "DD",
+            "type": "text",
+            "required": false,
+            "placeholder": "00000006518117",
+            "default": "00000006518117"
+        },
+        {
+            "id": "DCB",
+            "name": "Restrictions",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DCD",
+            "name": "Endorsement",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DAU",
+            "name": "Height (in.)",
+            "type": "height",
+            "min": 24,
+            "max": 96,
+            "required": true,
+            "default": "69"
+        },
+        {
+            "id": "DAW",
+            "name": "Weight (lb.)",
+            "type": "weight",
+            "min": 50,
+            "max": 400,
+            "required": true,
+            "default": "169"
+        },
+        {
+            "id": "DAY",
+            "name": "Eye (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLU (Blue)",
+                    "value": "BLU"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "GRN (Green)",
+                    "value": "GRN"
+                },
+                {
+                    "label": "HAZ (Hazel)",
+                    "value": "HAZ"
+                },
+                {
+                    "label": "MAR (Maroon)",
+                    "value": "MAR"
+                },
+                {
+                    "label": "PNK (Pink)",
+                    "value": "PNK"
+                },
+                {
+                    "label": "DIC (Dichromatic)",
+                    "value": "DIC"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "required": true,
+            "default": "BRO"
+        },
+        {
+            "id": "DAH",
+            "name": "Address (2nd line)",
+            "type": "text",
+            "required": false,
+            "default": ""
+        }
+    ]
+}
