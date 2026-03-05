@@ -1,0 +1,355 @@
+{
+    "state_code": "IL",
+    "state_name": "Illinois",
+    "iin": "636035",
+    "aamva_version": 8,
+    "jurisdiction_version": 0,
+    "jurisdiction_subfile": "ZI",
+    "pdf417": {
+        "columns": 21,
+        "security_level": 5
+    },
+    "_field_order_dl": [
+        "DAQ",
+        "DCS",
+        "DDE",
+        "DAC",
+        "DDF",
+        "DAD",
+        "DDG",
+        "DCA",
+        "DCB",
+        "DCD",
+        "DBD",
+        "DBB",
+        "DBA",
+        "DBC",
+        "DAU",
+        "DAY",
+        "DAG",
+        "DAI",
+        "DAJ",
+        "DAK",
+        "DCF",
+        "DCG",
+        "DAW",
+        "DCK",
+        "DDA",
+        "DDB"
+    ],
+    "_field_order_zi": [
+        "A",
+        "B",
+        "C",
+        "D"
+    ],
+    "user_fields": [
+        {
+            "id": "DAC",
+            "name": "First name",
+            "type": "text",
+            "required": true,
+            "default": "John"
+        },
+        {
+            "id": "DCS",
+            "name": "Last name",
+            "type": "text",
+            "required": true,
+            "default": "Doe"
+        },
+        {
+            "id": "DAD",
+            "name": "Middle name",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DAQ",
+            "name": "DL Number",
+            "type": "text",
+            "placeholder": "D83877907578",
+            "required": true
+        },
+        {
+            "id": "DAG",
+            "name": "Address",
+            "type": "text",
+            "required": true,
+            "default": "5620 Pebblebeach Dr"
+        },
+        {
+            "id": "DAI",
+            "name": "City",
+            "type": "text",
+            "required": true,
+            "default": "Hanover Park"
+        },
+        {
+            "id": "DAK",
+            "name": "Zip code",
+            "type": "text",
+            "required": true,
+            "default": "60133"
+        },
+        {
+            "id": "DCA",
+            "name": "DL Class",
+            "type": "text",
+            "required": true,
+            "default": "D"
+        },
+        {
+            "id": "DBC",
+            "name": "Sex",
+            "type": "select",
+            "options": [
+                {
+                    "label": "M",
+                    "value": "1"
+                },
+                {
+                    "label": "F",
+                    "value": "2"
+                }
+            ],
+            "required": true,
+            "default": "1"
+        },
+        {
+            "id": "_donor",
+            "name": "Donor",
+            "type": "select",
+            "options": [
+                {
+                    "label": "No",
+                    "value": "N"
+                },
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                }
+            ],
+            "required": false,
+            "default": "N"
+        },
+        {
+            "id": "DBB",
+            "name": "Birth date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "01151970"
+        },
+        {
+            "id": "DBD",
+            "name": "Issue date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "08262021"
+        },
+        {
+            "id": "DBA",
+            "name": "Expiry date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "01152028"
+        },
+        {
+            "id": "DCF",
+            "name": "DD",
+            "type": "text",
+            "required": false,
+            "placeholder": "20210826494MG4931",
+            "default": "20210826494MG4931"
+        },
+        {
+            "id": "DCK",
+            "name": "ICN",
+            "type": "text",
+            "required": false,
+            "placeholder": "D83877907578IL09TL01",
+            "default": "D83877907578IL09TL01"
+        },
+        {
+            "id": "DCB",
+            "name": "Restrictions",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DCD",
+            "name": "Endorsement",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DAU",
+            "name": "Height (in.)",
+            "type": "height",
+            "min": 24,
+            "max": 96,
+            "required": true,
+            "default": "69"
+        },
+        {
+            "id": "DAW",
+            "name": "Weight (lb.)",
+            "type": "text",
+            "required": false,
+            "default": "169"
+        },
+        {
+            "id": "DAY",
+            "name": "Eye (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLU (Blue)",
+                    "value": "BLU"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "GRN (Green)",
+                    "value": "GRN"
+                },
+                {
+                    "label": "HAZ (Hazel)",
+                    "value": "HAZ"
+                },
+                {
+                    "label": "MAR (Maroon)",
+                    "value": "MAR"
+                },
+                {
+                    "label": "PNK (Pink)",
+                    "value": "PNK"
+                },
+                {
+                    "label": "DIC (Dichromatic)",
+                    "value": "DIC"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "required": true,
+            "default": "BRO"
+        },
+        {
+            "id": "_hair",
+            "name": "Hair (ANSI D-20)",
+            "type": "select",
+            "options": [
+                {
+                    "label": "BAL (Bald)",
+                    "value": "BAL"
+                },
+                {
+                    "label": "BLK (Black)",
+                    "value": "BLK"
+                },
+                {
+                    "label": "BLN (Blond)",
+                    "value": "BLN"
+                },
+                {
+                    "label": "BRO (Brown)",
+                    "value": "BRO"
+                },
+                {
+                    "label": "GRY (Gray)",
+                    "value": "GRY"
+                },
+                {
+                    "label": "RED (Red)",
+                    "value": "RED"
+                },
+                {
+                    "label": "SDY (Sandy)",
+                    "value": "SDY"
+                },
+                {
+                    "label": "WHI (White)",
+                    "value": "WHI"
+                },
+                {
+                    "label": "UNK (Unknown)",
+                    "value": "UNK"
+                }
+            ],
+            "required": false,
+            "default": "BRO"
+        },
+        {
+            "id": "_suffix",
+            "name": "Name Suffix",
+            "type": "select",
+            "options": [
+                {
+                    "label": "NONE",
+                    "value": ""
+                },
+                {
+                    "label": "JR",
+                    "value": "JR"
+                },
+                {
+                    "label": "SR",
+                    "value": "SR"
+                },
+                {
+                    "label": "I",
+                    "value": "I"
+                },
+                {
+                    "label": "II",
+                    "value": "II"
+                },
+                {
+                    "label": "III",
+                    "value": "III"
+                },
+                {
+                    "label": "IV",
+                    "value": "IV"
+                }
+            ],
+            "required": false,
+            "default": ""
+        },
+        {
+            "id": "_real_id",
+            "name": "Is REAL ID",
+            "type": "select",
+            "options": [
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                },
+                {
+                    "label": "No",
+                    "value": "N"
+                }
+            ],
+            "required": true,
+            "default": "Y"
+        }
+    ]
+}
