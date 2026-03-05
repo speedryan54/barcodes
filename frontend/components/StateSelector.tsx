@@ -9,7 +9,7 @@ interface Props {
 
 const US_REGIONS: Record<string, string[]> = {
     Northeast: ["CT", "ME", "MA", "NH", "NJ", "NY", "PA", "RI", "VT"],
-    Midwest: ["IL", "IN", "IA", "KS", "MI", "MN", "MO", "NE", "ND", "OH", "SD", "WI"],
+    Midwest: ["IL", "IN", "IA", "KS", "MI", "MN", "MO", "NE", "ND", "SD", "WI"],
     South: ["AL", "AR", "DE", "FL", "GA", "KY", "LA", "MD", "MS", "NC", "OK", "SC", "TN", "TX", "VA", "WV"],
     West: ["AK", "AZ", "CA", "CO", "HI", "ID", "MT", "NV", "NM", "OR", "UT", "WA", "WY"],
     Territories: ["DC"],

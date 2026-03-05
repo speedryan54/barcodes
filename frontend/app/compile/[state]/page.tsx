@@ -6,7 +6,7 @@ import { fetchStateSchema, fetchStateSample, StateConfig, CompileResult } from "
 import WIForm from "@/components/WIForm";
 import TXForm from "@/components/TXForm";
 import PAForm from "@/components/PAForm";
-import OHForm from "@/components/OHForm";
+import GAForm from "@/components/GAForm";
 import DynamicForm from "@/components/DynamicForm";
 import BarcodePreview from "@/components/BarcodePreview";
 
@@ -38,7 +38,7 @@ export default function CompilePage() {
     };
 
     // States that have custom compact forms
-    const hasCompactForm = (code: string) => ["WI", "TX", "PA", "OH"].includes(code);
+    const hasCompactForm = (code: string) => ["WI", "TX", "PA", "GA"].includes(code);
 
     return (
         <main className="min-h-screen bg-slate-950 text-white">
@@ -90,8 +90,8 @@ export default function CompilePage() {
                                 <TXForm config={config} initialData={sampleData} onResult={onResult} />
                             ) : stateCode === "PA" ? (
                                 <PAForm config={config} initialData={sampleData} onResult={onResult} />
-                            ) : stateCode === "OH" ? (
-                                <OHForm config={config} initialData={sampleData} onResult={onResult} />
+                            ) : stateCode === "GA" ? (
+                                <GAForm config={config} initialData={sampleData} onResult={onResult} />
                             ) : (
                                 <WIForm config={config} initialData={sampleData} onResult={onResult} />
                             )

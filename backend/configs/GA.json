@@ -1,10 +1,10 @@
 {
-    "state_code": "OH",
-    "state_name": "Ohio",
-    "iin": "636023",
+    "state_code": "GA",
+    "state_name": "Georgia",
+    "iin": "636055",
     "aamva_version": 9,
     "jurisdiction_version": 1,
-    "jurisdiction_subfile": "ZO",
+    "jurisdiction_subfile": "ZG",
     "pdf417": {
         "columns": 11,
         "security_level": 5,
@@ -12,67 +12,52 @@
         "ratio": 3
     },
     "_auto_computed": {
-        "DAJ": "OH",
+        "DAJ": "GA",
         "DCG": "USA",
-        "DDB": "07012018",
-        "ZOD": "NONE",
-        "ZOA": "N",
-        "ZOB": "N"
+        "DDA": "F",
+        "DDB": "01022019"
     },
     "_field_order_dl": [
-        "DBA",
+        "DAQ",
         "DCS",
+        "DDE",
         "DAC",
+        "DDF",
         "DAD",
+        "DDG",
+        "DCA",
+        "DCB",
+        "DCD",
         "DBD",
         "DBB",
+        "DBA",
         "DBC",
-        "DAY",
         "DAU",
+        "DAY",
         "DAG",
         "DAI",
         "DAJ",
         "DAK",
-        "DAQ",
         "DCF",
         "DCG",
-        "DDE",
-        "DDF",
-        "DDG",
-        "DAZ",
-        "DCI",
-        "DCJ",
-        "DCU",
-        "DCE",
+        "DCK",
         "DDA",
         "DDB",
-        "DDC",
-        "DAW",
-        "DDL",
-        "DCA",
-        "DCB",
-        "DCD",
-        "DAH",
-        "DCK",
-        "DCN",
-        "DCO",
-        "DAX",
-        "DDH",
-        "DDI",
-        "DDJ"
+        "DAW"
     ],
-    "_field_order_zo": [
+    "_field_order_zg": [
         "A",
         "B",
-        "E",
-        "C",
         "D",
+        "E",
         "F",
         "G",
         "H",
         "I",
+        "J",
         "K",
-        "L"
+        "L",
+        "M"
     ],
     "user_fields": [
         {
@@ -80,7 +65,7 @@
             "name": "DL Number",
             "type": "text",
             "required": true,
-            "max_length": 8
+            "max_length": 9
         },
         {
             "id": "DAC",
@@ -128,7 +113,7 @@
             "id": "DCA",
             "name": "DL Class",
             "type": "text",
-            "default": "D",
+            "default": "C",
             "required": true
         },
         {
@@ -170,14 +155,14 @@
             "required": true
         },
         {
-            "id": "DCK",
-            "name": "ICN",
+            "id": "DCF",
+            "name": "DD",
             "type": "text",
             "required": false
         },
         {
-            "id": "DCF",
-            "name": "DD",
+            "id": "DCK",
+            "name": "ICN",
             "type": "text",
             "required": false
         },
@@ -186,14 +171,14 @@
             "name": "Restrictions",
             "type": "text",
             "default": "NONE",
-            "required": true
+            "required": false
         },
         {
             "id": "DCD",
             "name": "Endorsement",
             "type": "text",
             "default": "NONE",
-            "required": true
+            "required": false
         },
         {
             "id": "DAU",
@@ -205,7 +190,7 @@
         {
             "id": "DAW",
             "name": "Weight (lb.)",
-            "type": "weight",
+            "type": "text",
             "required": true
         },
         {
@@ -258,96 +243,10 @@
             "required": true
         },
         {
-            "id": "DAZ",
-            "name": "Hair (ANSI D-20)",
-            "type": "select",
-            "options": [
-                {
-                    "label": "BAL (Bald)",
-                    "value": "BAL"
-                },
-                {
-                    "label": "BLK (Black)",
-                    "value": "BLK"
-                },
-                {
-                    "label": "BLN (Blond)",
-                    "value": "BLN"
-                },
-                {
-                    "label": "BRO (Brown)",
-                    "value": "BRO"
-                },
-                {
-                    "label": "GRY (Gray)",
-                    "value": "GRY"
-                },
-                {
-                    "label": "RED (Red/Auburn)",
-                    "value": "RED"
-                },
-                {
-                    "label": "SDY (Sandy)",
-                    "value": "SDY"
-                },
-                {
-                    "label": "WHI (White)",
-                    "value": "WHI"
-                },
-                {
-                    "label": "UNK (Unknown)",
-                    "value": "UNK"
-                }
-            ],
-            "default": "BRO",
-            "required": true
-        },
-        {
-            "id": "DCU",
-            "name": "Name Suffix",
-            "type": "select",
-            "options": [
-                {
-                    "label": "NONE",
-                    "value": "NONE"
-                },
-                {
-                    "label": "JR",
-                    "value": "JR"
-                },
-                {
-                    "label": "SR",
-                    "value": "SR"
-                },
-                {
-                    "label": "I",
-                    "value": "I"
-                },
-                {
-                    "label": "II",
-                    "value": "II"
-                },
-                {
-                    "label": "III",
-                    "value": "III"
-                },
-                {
-                    "label": "IV",
-                    "value": "IV"
-                },
-                {
-                    "label": "V",
-                    "value": "V"
-                }
-            ],
-            "default": "NONE",
-            "required": false
-        },
-        {
-            "id": "DCI",
-            "name": "Place of birth",
+            "id": "ZGD",
+            "name": "County",
             "type": "text",
-            "default": "Ohio",
+            "default": "FULTON",
             "required": true
         },
         {
@@ -357,14 +256,14 @@
             "options": [
                 {
                     "label": "No",
-                    "value": ""
+                    "value": "N"
                 },
                 {
                     "label": "Yes",
                     "value": "Y"
                 }
             ],
-            "default": ""
+            "default": "N"
         }
     ]
 }
