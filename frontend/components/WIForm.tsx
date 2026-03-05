@@ -10,7 +10,7 @@ interface Props {
 }
 
 type WIField = {
-  id: string; name: string; type: string;
+  id: string; name?: string; label?: string; type: string;
   required?: boolean; placeholder?: string; hint?: string;
   options?: { label: string; value: string }[];
   default?: string; min?: number; max?: number;
@@ -57,10 +57,10 @@ export default function WIForm({ config, initialData, onResult }: Props) {
      ${errors[id] ? "border-red-500/50 focus:ring-red-500" : "border-slate-700 focus:border-slate-600"} ${extra}`;
 
   const lbl = (f: WIField) => (
-    <label className="block text-xs font-medium text-slate-300 mb-1.5 flex items-center justify-between">
+    <label className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider flex items-center justify-between">
       <span>
-        {f.name}
-        {f.hint && <span className="text-slate-500 ml-1 font-normal">({f.hint})</span>}
+        {f.name || f.label}
+        {f.hint && <span className="text-slate-500 ml-1 font-normal lowercase tracking-normal">({f.hint})</span>}
       </span>
       {/* Computed indicator purely visual for WI forms matching the interface style */}
       {f.id === "DCF" || f.id === "DCK" ? (
