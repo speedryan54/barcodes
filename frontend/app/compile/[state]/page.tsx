@@ -7,6 +7,7 @@ import WIForm from "@/components/WIForm";
 import TXForm from "@/components/TXForm";
 import PAForm from "@/components/PAForm";
 import GAForm from "@/components/GAForm";
+import FLForm from "@/components/FLForm";
 import DynamicForm from "@/components/DynamicForm";
 import BarcodePreview from "@/components/BarcodePreview";
 
@@ -38,7 +39,7 @@ export default function CompilePage() {
     };
 
     // States that have custom compact forms
-    const hasCompactForm = (code: string) => ["WI", "TX", "PA", "GA"].includes(code);
+    const hasCompactForm = (code: string) => ["WI", "TX", "PA", "GA", "FL"].includes(code);
 
     return (
         <main className="min-h-screen bg-slate-950 text-white">
@@ -92,6 +93,8 @@ export default function CompilePage() {
                                 <PAForm config={config} initialData={sampleData} onResult={onResult} />
                             ) : stateCode === "GA" ? (
                                 <GAForm config={config} initialData={sampleData} onResult={onResult} />
+                            ) : stateCode === "FL" ? (
+                                <FLForm config={config} initialData={sampleData} onResult={onResult} />
                             ) : (
                                 <WIForm config={config} initialData={sampleData} onResult={onResult} />
                             )

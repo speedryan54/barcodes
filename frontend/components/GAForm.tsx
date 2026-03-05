@@ -52,19 +52,19 @@ export default function GAForm({ config, initialData, onResult }: Props) {
 
     // ── Field renderers ────────────────────────────────────────────────────────
     const base = (id: string, extra = "") =>
-        `w-full px-3 py-2 rounded border text-sm bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm ${errors[id] ? "border-red-500 focus:ring-red-500" : "border-slate-200 focus:border-blue-400"} ${extra}`;
+        `w-full px-3 py-2 rounded border text-sm bg-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm ${errors[id] ? "border-red-500 focus:ring-red-500" : "border-slate-700 hover:border-slate-600 focus:border-blue-400"} ${extra}`;
 
     const lbl = (f: GAField) => (
-        <label className="text-xs font-semibold text-slate-600 mb-1 flex items-center gap-1.5 h-4">
+        <label className="text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5 h-4">
             {f.name}
             {/* Show an info icon + calculator for auto-computed/derived fields */}
             {(f.id === "DAQ" || f.id === "DBB" || f.id === "DBD" || f.id === "DBA" || f.id === "DCF" || f.id === "DCK" || f.id === "ZGD") && (
-                <svg className="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <svg className="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <circle cx="12" cy="12" r="10" strokeWidth="2" /><path d="M12 16v-4m0-4h.01" strokeWidth="2" strokeLinecap="round" />
                 </svg>
             )}
             {(f.id === "DAQ" || f.name === "First name" || f.name === "Last name" || f.name === "Middle name" || f.id === "DBB" || f.id === "DBD" || f.id === "DBA" || f.id === "DCF" || f.id === "DCK" || f.id === "ZGD") && (
-                <svg className="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
             )}
@@ -94,7 +94,7 @@ export default function GAForm({ config, initialData, onResult }: Props) {
                         onChange={(e) => set(f.id, e.target.value)}
                         className={base(f.id, "w-[4.5rem] rounded-r-none border-r-0")}
                     />
-                    <div className="h-[38px] px-2 bg-slate-50 border border-slate-200 border-l-0 rounded-r flex items-center justify-center text-xs text-slate-500 whitespace-nowrap min-w-[50px]">
+                    <div className="h-[38px] px-2 bg-slate-800 border border-slate-700 border-l-0 rounded-r flex items-center justify-center text-xs text-slate-400 whitespace-nowrap min-w-[50px]">
                         {inches > 0 ? `≈ ${cm} cm` : "≈ 0 cm"}
                     </div>
                 </div>
@@ -114,7 +114,7 @@ export default function GAForm({ config, initialData, onResult }: Props) {
                         onChange={(e) => set(f.id, e.target.value)}
                         className={base(f.id, "w-[4.5rem] rounded-r-none border-r-0")}
                     />
-                    <div className="h-[38px] px-2 bg-slate-50 border border-slate-200 border-l-0 rounded-r flex items-center justify-center text-xs text-slate-500 whitespace-nowrap min-w-[50px]">
+                    <div className="h-[38px] px-2 bg-slate-800 border border-slate-700 border-l-0 rounded-r flex items-center justify-center text-xs text-slate-400 whitespace-nowrap min-w-[50px]">
                         {lbs > 0 ? `≈ ${kg} kg` : "≈ 0 kg"}
                     </div>
                 </div>
@@ -145,14 +145,14 @@ export default function GAForm({ config, initialData, onResult }: Props) {
     const get = (id: string) => fields.find((f) => f.id === id);
 
     return (
-        <div className="bg-white rounded-lg border border-slate-200/60 shadow-md max-w-[900px] mx-auto overflow-hidden">
+        <div className="bg-slate-900 rounded-lg border border-slate-800 shadow-xl max-w-[900px] mx-auto overflow-hidden">
             {/* Header matching the GA screenshot exactly */}
-            <div className="text-center py-6 border-b border-slate-100 bg-white">
-                <h2 className="text-2xl font-serif text-slate-800 tracking-wide">Georgia</h2>
-                <p className="text-sm font-mono text-slate-500 mt-1">(Rev. 01/02/2019)</p>
+            <div className="text-center py-6 border-b border-slate-800 bg-slate-900">
+                <h2 className="text-2xl font-serif text-white tracking-wide">Georgia</h2>
+                <p className="text-sm font-mono text-slate-400 mt-1">(Rev. 01/02/2019)</p>
             </div>
 
-            <form onSubmit={onSubmit} className="p-6 space-y-5 bg-slate-50/50">
+            <form onSubmit={onSubmit} className="p-6 space-y-5 bg-slate-800/50">
                 {/* Row 1: DL Number | First name | Last name | Middle name */}
                 <div className="grid grid-cols-[1fr_1.3fr_1.3fr_1.3fr] gap-4">
                     {field(get("DAQ")!)}

@@ -1,0 +1,248 @@
+{
+    "state_code": "FL",
+    "state_name": "Florida",
+    "iin": "636010",
+    "aamva_version": 9,
+    "jurisdiction_version": 0,
+    "jurisdiction_subfile": "ZF",
+    "pdf417": {
+        "columns": 19,
+        "security_level": 2
+    },
+    "_field_order_dl": [
+        "DAQ",
+        "DCS",
+        "DDE",
+        "DAC",
+        "DDF",
+        "DAD",
+        "DDG",
+        "DCA",
+        "DCB",
+        "DCD",
+        "DBD",
+        "DBB",
+        "DBA",
+        "DBC",
+        "DAU",
+        "DAG",
+        "DAI",
+        "DAJ",
+        "DAK",
+        "DCF",
+        "DCG",
+        "DCK",
+        "DDA",
+        "DDB"
+    ],
+    "_field_order_zf": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+    ],
+    "user_fields": [
+        {
+            "id": "DAQ",
+            "name": "DL Number",
+            "type": "text",
+            "placeholder": "H655435851100",
+            "required": true
+        },
+        {
+            "id": "DAC",
+            "name": "First name",
+            "type": "text",
+            "required": true,
+            "default": "John"
+        },
+        {
+            "id": "DCS",
+            "name": "Last name",
+            "type": "text",
+            "required": true,
+            "default": "Doe"
+        },
+        {
+            "id": "DAD",
+            "name": "Middle name",
+            "type": "text",
+            "required": false
+        },
+        {
+            "id": "DAG",
+            "name": "Address",
+            "type": "text",
+            "required": true,
+            "default": "24044 SW 109TH PATH"
+        },
+        {
+            "id": "DAI",
+            "name": "City",
+            "type": "text",
+            "required": true,
+            "default": "Homestead"
+        },
+        {
+            "id": "DAK",
+            "name": "Zip code",
+            "type": "text",
+            "required": true,
+            "default": "330325131"
+        },
+        {
+            "id": "DCA",
+            "name": "DL Class",
+            "type": "text",
+            "required": true,
+            "default": "C"
+        },
+        {
+            "id": "DBC",
+            "name": "Sex",
+            "type": "select",
+            "options": [
+                {
+                    "label": "M",
+                    "value": "1"
+                },
+                {
+                    "label": "F",
+                    "value": "2"
+                }
+            ],
+            "required": true,
+            "default": "1"
+        },
+        {
+            "id": "_donor",
+            "name": "Donor",
+            "type": "select",
+            "options": [
+                {
+                    "label": "Yes",
+                    "value": "Y"
+                },
+                {
+                    "label": "No",
+                    "value": "N"
+                }
+            ],
+            "required": false,
+            "default": "N"
+        },
+        {
+            "id": "DBB",
+            "name": "Birth date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "01151970"
+        },
+        {
+            "id": "DBD",
+            "name": "Issue date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "08262021"
+        },
+        {
+            "id": "DBA",
+            "name": "Expiry date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "01152028"
+        },
+        {
+            "id": "DCF",
+            "name": "DD",
+            "type": "text",
+            "required": false,
+            "placeholder": "N322108265187"
+        },
+        {
+            "id": "DCK",
+            "name": "ICN",
+            "type": "text",
+            "required": false,
+            "placeholder": "0100385619573853"
+        },
+        {
+            "id": "DCB",
+            "name": "Restrictions",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DCD",
+            "name": "Endorsement",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DAU",
+            "name": "Height (in.)",
+            "type": "height",
+            "min": 24,
+            "max": 96,
+            "required": true,
+            "default": "69"
+        },
+        {
+            "id": "DAW",
+            "name": "Weight (lb.)",
+            "type": "text",
+            "required": false,
+            "default": "169"
+        },
+        {
+            "id": "DDB",
+            "name": "Revision date",
+            "type": "select",
+            "options": [
+                {
+                    "label": "03/16/2017",
+                    "value": "03162017"
+                },
+                {
+                    "label": "05/01/2019",
+                    "value": "05012019"
+                },
+                {
+                    "label": "03/01/2020",
+                    "value": "03012020"
+                }
+            ],
+            "required": true,
+            "default": "03012020"
+        },
+        {
+            "id": "ZFC",
+            "name": "Safe Driver",
+            "type": "select",
+            "options": [
+                {
+                    "label": "Yes",
+                    "value": "SAFE DRIVER"
+                },
+                {
+                    "label": "No",
+                    "value": ""
+                }
+            ],
+            "required": false,
+            "default": "SAFE DRIVER"
+        }
+    ]
+}
