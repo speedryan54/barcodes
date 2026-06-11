@@ -53,6 +53,7 @@
         "C",
         "D"
     ],
+    "_always_emit_zn": ["A", "B"],
     "user_fields": [
         {
             "id": "DAQ",
@@ -230,6 +231,17 @@
             ],
             "required": true,
             "default": "GRN"
+        },
+        {
+            "id": "_compliance",
+            "name": "REAL ID",
+            "type": "select",
+            "options": [
+                { "label": "F (Compliant)", "value": "F" },
+                { "label": "N (Non-compliant)", "value": "N" }
+            ],
+            "required": false,
+            "default": "F"
         },
         {
             "id": "DAZ",

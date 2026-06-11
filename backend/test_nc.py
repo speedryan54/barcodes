@@ -32,6 +32,8 @@ user_data = {
     "DCK": "000045939999NC1YSL01", # ICN (from real.xml)
     "_donor": "Y",               # Organ donor
     "_race": "U",                # Race
+    "_compliance": "N",          # Non-REAL ID (real.xml was N)
+    "_dup": "",                  # Not a duplicate
 }
 
 loader = ConfigLoader(os.path.join(os.path.dirname(__file__), "configs"))
@@ -48,7 +50,7 @@ for k, v in sorted(computed.items()):
 # Assertions
 assert computed["DAJ"]  == "NC",          f"DAJ: {computed['DAJ']}"
 assert computed["DCG"]  == "USA",         f"DCG: {computed['DCG']}"
-assert computed["DDA"]  == "N",           f"DDA: {computed['DDA']}"
+assert computed["DDA"]  == "N",           f"DDA: {computed['DDA']}"  # N because _compliance='N'
 assert computed["DDB"]  == "10242014",    f"DDB: {computed['DDB']}"
 assert computed["DAU"]  == "072 in",      f"DAU: {computed['DAU']}"
 assert computed["DAK"]  == "283767244",   f"DAK: {computed['DAK']}"
@@ -61,6 +63,8 @@ assert computed["DCF"]  == "0027503673",  f"DCF: {computed['DCF']}"
 assert computed["DCK"]  == "000045939999NC1YSL01", f"DCK: {computed['DCK']}"
 assert computed["C"]    == "0",           f"ZN C: {computed['C']}"
 assert computed["D"]    == "N",           f"ZN D: {computed['D']}"
+assert "A" in computed,                   "ZN A field must always be present"
+assert "B" in computed,                   "ZN B field must always be present"
 
 print("\n[PASS] All field assertions passed!")
 

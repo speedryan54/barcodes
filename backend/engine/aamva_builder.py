@@ -94,11 +94,14 @@ def _build_jur_body(
 ) -> str:
     """Build jurisdiction subfile body (ZW, ZN, ZC, etc.)."""
     order_key = f"_field_order_{designator.lower()}"
+    # Fields that must always be emitted even when their value is empty
+    always_emit = set(config.get(f"_always_emit_{designator.lower()}", []))
+
     if order_key in config:
         lines = [designator]
         for fid in config[order_key]:
             val = field_data.get(fid, "").strip()
-            if val:
+            if val or fid in always_emit:
                 lines.append(f"{fid}{val}")
         return "\n".join(lines) + "\n"
 

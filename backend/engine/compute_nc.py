@@ -19,10 +19,10 @@ def compute_fields(data: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, st
     - DCK (ICN): auto [DAQ][NC][5 alphanum][01] if not provided
     - DDK (Organ Donor): maps from _donor ('Y' → '1', 'N' → not included)
     - DCL (Race): from _race field, defaults to 'U'
-    - DDA (Compliance): always 'N' for this rev
+    - DDA (Compliance): 'F' for REAL ID (default), 'N' for non-REAL ID
     - DDB (Card Revision Date): always '10242014'
     - DAJ, DCG: always 'NC', 'USA'
-    - ZN subfile: A='', B='', C='0', D='N'
+    - ZN subfile: A=DUP or '' (from _dup), B always emitted empty, C='0', D='N'
     """
     out: Dict[str, str] = {}
 
@@ -62,8 +62,13 @@ def compute_fields(data: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, st
     # ── 6. Hardcoded NC constants ─────────────────────────────────────────────
     out["DAJ"] = "NC"
     out["DCG"] = "USA"
-    out["DDA"] = "N"           # Non-REAL ID (matches real.xml)
     out["DDB"] = "10242014"    # Card Revision Date — Rev. 10/24/2014
+
+    # DDA — Compliance Type: 'F' = REAL ID compliant (modern NC cards post-2018),
+    # 'N' = non-compliant (older cards like Nathan's 2020 non-REAL ID real.xml sample).
+    # Default to 'F' since most cards issued 2019+ are REAL ID compliant.
+    dda = str(data.get("_compliance", "F") or "F").strip().upper()
+    out["DDA"] = dda if dda in ("F", "N") else "F"
 
     # ── 7. DCF — Document Discriminator ──────────────────────────────────────
     # NC pattern: 10-digit numeric string (e.g. '0027503673' from real.xml)
@@ -98,11 +103,13 @@ def compute_fields(data: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, st
     # If N, DDK is omitted — the field_order_dl only emits it when present
 
     # ── 11. ZN subfile fields ─────────────────────────────────────────────────
-    # From real.xml ZN subfile: A='', B='', C='0', D='N'
-    # mc1.xml ZN: A='DUP', B='', C='0', D='N'
-    # We default to the real.xml pattern (original issue, not duplicate)
-    out["A"] = ""
-    out["B"] = ""
+    # From real.xml ZN: A='', B='', C='0', D='N'  (original issue)
+    # From mc1.xml ZN:  A='DUP', B='', C='0', D='N' (duplicate card)
+    # A and B MUST always be emitted even when empty — NC always outputs 4 ZN fields.
+    # The aamva_builder will emit them due to _always_emit_zn config.
+    dup = str(data.get("_dup", "") or "").strip().upper()
+    out["A"] = dup   # 'DUP' for duplicate card, '' for original issue
+    out["B"] = ""    # always blank
     out["C"] = "0"
     out["D"] = "N"
 
