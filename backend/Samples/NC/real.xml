@@ -1,0 +1,86 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Larason</last>
+    <first e="DAC">Nathan</first>
+    <middle e="DAD">Ronald,James</middle>
+    <dob e="DBB">1990-07-19</dob>
+    <eyes e="DAY">GRN</eyes>
+    <hair e="DAZ">BRO</hair>
+    <sex e="DBC">M</sex>
+    <height e="DAU">6'0"</height>
+    <street e="DAG">520 Collinwood Dr</street>
+    <city e="DAI">Raeford</city>
+    <state e="DAJ">NC</state>
+    <postal e="DAK">28376-7244</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">000045939999</id>
+    <issued e="DBD">2020-05-14</issued>
+    <expires e="DBA">2028-07-19</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636004</issuer>
+    <state name="Issuer Name">North Carolina</state>
+    <st name="Issuer Name Abbreviated">NC</st>
+    <version name="AAMVA Version Number">08</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">02</entries>
+  </head>
+  <subfile designator="DL" offset="41" length="283">
+    <element id="DAQ" name="Customer ID Number">000045939999
+      </element>
+    <element id="DCS" name="Customer Family Name">LARASON
+      </element>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DAC" name="Driver First Name">NATHAN</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DAD" name="Driver Middle Name or Initial">RONAL
+D,JAMES</element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>C</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBD" name="Document Issue Date">05142020
+      </element>
+    <element id="DBB" name="Date of Birth">07191990</element>
+    <element id="DBA" name="Document Expiration Date">07192028
+      </element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAU" name="Physical Description - Height">072 i
+n</element>
+    <element id="DAY" name="Physical Description - Eye Color">GR
+N</element>
+    <element id="DAG" name="Address - Street 1">520 COLLINWOOD D
+R</element>
+    <element id="DAI" name="Address - City">RAEFORD</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">NC
+      </element>
+    <element id="DAK" name="Address - Postal Code">283767244
+      </element>
+    <element id="DCF" name="Document Discriminator">0027503673
+      </element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DAZ" name="Hair color">BRO</element>
+    <element id="DCL" name="Race / ethnicity">U</element>
+    <element id="DCK" name="Inventory control number">0000459399
+99NC1YSL01</element>
+    <element id="DDA" name="Compliance Type">N</element>
+    <element id="DDB" name="Card Revision Date">10242014
+      </element>
+    <element id="DDK" name="Organ Donor Indicator">1</element>
+  </subfile>
+  <subfile designator="ZN" offset="324" length="20">
+    <element id="A" name="Optional field A">
+    </element>
+    <element id="B" name="Optional field B">
+    </element>
+    <element id="C" name="Optional field C">0</element>
+    <element id="D" name="Optional field D">N</element>
+  </subfile>
+</AAMVA>

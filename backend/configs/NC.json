@@ -1,0 +1,253 @@
+{
+    "state_code": "NC",
+    "state_name": "North Carolina",
+    "iin": "636004",
+    "aamva_version": 8,
+    "jurisdiction_version": 0,
+    "jurisdiction_subfile": "ZN",
+    "pdf417": {
+        "columns": 10,
+        "security_level": 5,
+        "scale": 3,
+        "ratio": 3
+    },
+    "_auto_computed": {
+        "DAJ": "NC",
+        "DCG": "USA",
+        "DDA": "N",
+        "DDB": "10242014"
+    },
+    "_field_order_dl": [
+        "DAQ",
+        "DCS",
+        "DDE",
+        "DAC",
+        "DDF",
+        "DAD",
+        "DDG",
+        "DCA",
+        "DCB",
+        "DCD",
+        "DBD",
+        "DBB",
+        "DBA",
+        "DBC",
+        "DAU",
+        "DAY",
+        "DAG",
+        "DAI",
+        "DAJ",
+        "DAK",
+        "DCF",
+        "DCG",
+        "DAZ",
+        "DCL",
+        "DCK",
+        "DDA",
+        "DDB",
+        "DDK"
+    ],
+    "_field_order_zn": [
+        "A",
+        "B",
+        "C",
+        "D"
+    ],
+    "user_fields": [
+        {
+            "id": "DAQ",
+            "name": "DL Number",
+            "type": "text",
+            "placeholder": "000045939999",
+            "required": true,
+            "default": "000045939999"
+        },
+        {
+            "id": "DAC",
+            "name": "First name",
+            "type": "text",
+            "required": true,
+            "default": "Nathan"
+        },
+        {
+            "id": "DCS",
+            "name": "Last name",
+            "type": "text",
+            "required": true,
+            "default": "Larason"
+        },
+        {
+            "id": "DAD",
+            "name": "Middle name",
+            "type": "text",
+            "required": false,
+            "default": "Ronald"
+        },
+        {
+            "id": "DAG",
+            "name": "Address",
+            "type": "text",
+            "required": true,
+            "default": "520 Collinwood Dr"
+        },
+        {
+            "id": "DAI",
+            "name": "City",
+            "type": "text",
+            "required": true,
+            "default": "Raeford"
+        },
+        {
+            "id": "DAK",
+            "name": "Zip code",
+            "type": "text",
+            "required": true,
+            "default": "28376-7244"
+        },
+        {
+            "id": "DCA",
+            "name": "DL Class",
+            "type": "text",
+            "required": true,
+            "default": "C"
+        },
+        {
+            "id": "DBC",
+            "name": "Sex",
+            "type": "select",
+            "options": [
+                { "label": "M", "value": "1" },
+                { "label": "F", "value": "2" }
+            ],
+            "required": true,
+            "default": "1"
+        },
+        {
+            "id": "_donor",
+            "name": "Donor",
+            "type": "select",
+            "options": [
+                { "label": "No",  "value": "N" },
+                { "label": "Yes", "value": "Y" }
+            ],
+            "required": false,
+            "default": "Y"
+        },
+        {
+            "id": "DBB",
+            "name": "Birth date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "07191990"
+        },
+        {
+            "id": "DBD",
+            "name": "Issue date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "05142020"
+        },
+        {
+            "id": "DBA",
+            "name": "Expiry date",
+            "type": "text",
+            "placeholder": "MMDDYYYY",
+            "required": true,
+            "default": "07192028"
+        },
+        {
+            "id": "DCK",
+            "name": "ICN",
+            "type": "text",
+            "required": false,
+            "placeholder": "000045939999NC1YSL01",
+            "default": ""
+        },
+        {
+            "id": "DCF",
+            "name": "DD",
+            "type": "text",
+            "required": false,
+            "placeholder": "0027503673",
+            "default": ""
+        },
+        {
+            "id": "DCB",
+            "name": "Restrictions",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DCD",
+            "name": "Endorsement",
+            "type": "text",
+            "required": false,
+            "default": "NONE"
+        },
+        {
+            "id": "DAU",
+            "name": "Height (in.)",
+            "type": "height",
+            "min": 24,
+            "max": 96,
+            "required": true,
+            "default": "72"
+        },
+        {
+            "id": "_race",
+            "name": "Race (ANSI D-20)",
+            "type": "select",
+            "options": [
+                { "label": "U (Unknown)",          "value": "U"  },
+                { "label": "W (White)",             "value": "W"  },
+                { "label": "BK (Black)",            "value": "BK" },
+                { "label": "H (Hispanic)",          "value": "H"  },
+                { "label": "AI (American Indian)",  "value": "AI" },
+                { "label": "A (Asian/Pacific)",     "value": "A"  },
+                { "label": "M (Multi-racial)",      "value": "M"  }
+            ],
+            "required": false,
+            "default": "U"
+        },
+        {
+            "id": "DAY",
+            "name": "Eye (ANSI D-20)",
+            "type": "select",
+            "options": [
+                { "label": "BLK (Black)",      "value": "BLK" },
+                { "label": "BLU (Blue)",       "value": "BLU" },
+                { "label": "BRO (Brown)",      "value": "BRO" },
+                { "label": "GRY (Gray)",       "value": "GRY" },
+                { "label": "GRN (Green)",      "value": "GRN" },
+                { "label": "HAZ (Hazel)",      "value": "HAZ" },
+                { "label": "MAR (Maroon)",     "value": "MAR" },
+                { "label": "PNK (Pink)",       "value": "PNK" },
+                { "label": "DIC (Dichromatic)","value": "DIC" },
+                { "label": "UNK (Unknown)",    "value": "UNK" }
+            ],
+            "required": true,
+            "default": "GRN"
+        },
+        {
+            "id": "DAZ",
+            "name": "Hair (ANSI D-20)",
+            "type": "select",
+            "options": [
+                { "label": "BLK (Black)",      "value": "BLK" },
+                { "label": "BLN (Blond)",      "value": "BLN" },
+                { "label": "BRO (Brown)",      "value": "BRO" },
+                { "label": "GRY (Grey)",       "value": "GRY" },
+                { "label": "RED (Red/Auburn)", "value": "RED" },
+                { "label": "SDY (Sandy)",      "value": "SDY" },
+                { "label": "WHI (White)",      "value": "WHI" },
+                { "label": "UNK (Unknown)",    "value": "UNK" },
+                { "label": "BAL (Bald)",       "value": "BAL" }
+            ],
+            "required": true,
+            "default": "BRO"
+        }
+    ]
+}

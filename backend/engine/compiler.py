@@ -54,6 +54,9 @@ def _get_compute(config: dict[str, Any]):
         elif state_code == "MN":
             from .compute_mn import compute_fields as mn_compute
             return mn_compute
+        elif state_code == "NC":
+            from .compute_nc import compute_fields as nc_compute
+            return nc_compute
         # Future states: add elif blocks here
     except ImportError:
         pass

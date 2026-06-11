@@ -1,0 +1,77 @@
+<AAMVA>
+  <user>
+    <last e="DCS">Kelley</last>
+    <first e="DAC">Richard</first>
+    <dob e="DBB">1984-03-13</dob>
+    <eyes e="DAY">BRO</eyes>
+    <hair e="DAZ">BLK</hair>
+    <sex e="DBC">M</sex>
+    <height e="DAU">5'9"</height>
+    <street e="DAG">349 Ribbon Oak Ct</street>
+    <city e="DAI">Sanford</city>
+    <state e="DAJ">NC</state>
+    <postal e="DAK">27332-1356</postal>
+    <country e="DCG">USA</country>
+    <id e="DAQ">000006427638</id>
+    <issued e="DBD">2022-03-21</issued>
+    <expires e="DBA">2030-03-13</expires>
+  </user>
+  <head>
+    <filetype name="File Type">ANSI</filetype>
+    <format name="Data Format">11</format>
+    <issuer name="Issuer Identification Number">636004</issuer>
+    <state name="Issuer Name">North Carolina</state>
+    <st name="Issuer Name Abbreviated">NC</st>
+    <version name="AAMVA Version Number">09</version>
+    <jurver name="Jurisdiction Version Number">00</jurver>
+    <entries name="Number of Entries">01</entries>
+  </head>
+  <subfile designator="DL" offset="31" length="273">
+    <element id="DAQ" name="Customer ID Number">000006427638
+      </element>
+    <element id="DCS" name="Customer Family Name">KELLEY
+      </element>
+    <element id="DDE" name="Family name truncation">N</element>
+    <element id="DAC" name="Driver First Name">RICHARD</element>
+    <element id="DDF" name="First name truncation">N</element>
+    <element id="DAD" name="Driver Middle Name or Initial">
+    </element>
+    <element id="DDG" name="Middle name truncation">N</element>
+    <element id="DCA" name="Jurisdiction-specific vehicle class"
+>C</element>
+    <element id="DCB" name="Jurisdiction-specific restriction co
+des">NONE</element>
+    <element id="DCD" name="Jurisdiction-specific endorsement co
+des">NONE</element>
+    <element id="DBA" name="Document Expiration Date">03132030
+      </element>
+    <element id="DBD" name="Document Issue Date">03212022
+      </element>
+    <element id="DBB" name="Date of Birth">03131984</element>
+    <element id="DBC" name="Physical Description - Sex">1
+      </element>
+    <element id="DAY" name="Physical Description - Eye Color">BR
+O</element>
+    <element id="DAZ" name="Hair color">BLK</element>
+    <element id="DAU" name="Physical Description - Height">069 i
+n</element>
+    <element id="DAG" name="Address - Street 1">349 RIBBON OAK C
+T</element>
+    <element id="DAI" name="Address - City">SANFORD</element>
+    <element id="DAJ" name="Address - Jurisdiction Code">NC
+      </element>
+    <element id="DAK" name="Address - Postal Code">273321356
+      </element>
+    <element id="DCG" name="Country Identification">USA</element
+>
+    <element id="DCF" name="Document Discriminator">0018366896
+      </element>
+    <element id="DCJ" name="Audit information">LU228804N7868A
+      </element>
+    <element id="DCK" name="Inventory control number">0000004529
+45NCNLZ201</element>
+    <element id="DDA" name="Compliance Type">F</element>
+    <element id="DDB" name="Card Revision Date">1127201</element
+>
+  </subfile>
+</AAMVA>
