@@ -5,6 +5,9 @@ def compute_fields(data: dict, config: dict = None) -> dict:
     Computes Georgia specific fields (AAMVA v09 / Jurisdiction v01):
     - Truncations (DDE, DDF, DDG) -> 'U'
     - Default Compliance (DDA) -> 'F'
+    - DAJ  -> 'GA'        (Jurisdiction/State code — required in DL subfile)
+    - DCG  -> 'USA'       (Country Identification — required in DL subfile)
+    - DDB  -> '01022019'  (Card Revision Date — standard GA value)
     - DCF (18 digits) if missing
     - DCK (11 digits starting with 1000) if missing
     - Maps Address, City, State, Zip to ZG Subfile
@@ -48,7 +51,14 @@ def compute_fields(data: dict, config: dict = None) -> dict:
         dck = "1000" + "".join([str(random.randint(0, 9)) for _ in range(7)])
     computed["DCK"] = dck
     
-    # 6. Compliance
+    # 6. Auto-computed constants (declared in GA.json _auto_computed but applied here)
+    # DAJ — Jurisdiction/State Code (used in DL subfile Address - Jurisdiction Code)
+    computed["DAJ"] = "GA"
+    # DCG — Country Identification
+    computed["DCG"] = "USA"
+    # DDB — Card Revision Date (fixed value for Georgia cards)
+    computed["DDB"] = "01022019"
+    # Compliance
     if "DDA" not in computed or not computed["DDA"]:
         computed["DDA"] = "F"
 
