@@ -260,6 +260,17 @@
             ],
             "required": true,
             "default": "BRO"
+        },
+        {
+            "id": "_dup",
+            "name": "Card Type",
+            "type": "select",
+            "options": [
+                { "label": "Original",   "value": ""    },
+                { "label": "Duplicate",  "value": "DUP" }
+            ],
+            "required": false,
+            "default": ""
         }
     ]
 }

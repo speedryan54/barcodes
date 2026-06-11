@@ -185,6 +185,18 @@ export default function NCForm({ config, initialData, onResult }: Props) {
                     {field(get("DAZ")!)}
                 </div>
 
+                {/* ── Row 5: REAL ID | Card Type ────────────────────────── */}
+                <div className="grid grid-cols-[1fr_1fr_2fr] gap-4 items-end">
+                    {field(get("_compliance")!)}
+                    {field(get("_dup")!)}
+                    {/* spacer */}
+                    <div className="flex items-center gap-2 pb-1">
+                        <div className="h-px flex-1 bg-slate-800" />
+                        <span className="text-[10px] font-mono text-slate-600 whitespace-nowrap">ZN subfile metadata</span>
+                        <div className="h-px flex-1 bg-slate-800" />
+                    </div>
+                </div>
+
                 {/* ── Global error ─────────────────────────────────────────── */}
                 {globalErr && (
                     <div className="rounded border p-3 text-sm bg-red-900/30 border-red-800 text-red-400">
@@ -218,7 +230,7 @@ export default function NCForm({ config, initialData, onResult }: Props) {
             {/* ── Footer hint ─────────────────────────────────────────────── */}
             <div className="px-6 py-3 bg-slate-800/40 text-center border-t border-slate-800 mb-4 mx-6 rounded">
                 <p className="text-xs font-mono text-slate-500">
-                    ICN and DD are auto-generated if left blank · AAMVA v08 · IIN 636004 · ZN subfile
+                    ICN and DD are auto-generated if left blank · AAMVA v08 · IIN 636004 · ZN subfile · Card Type: Original = new card, Duplicate = replacement
                 </p>
             </div>
         </div>
