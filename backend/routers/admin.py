@@ -49,7 +49,7 @@ def update_user_role(user_id: str, req: RoleUpdateRequest):
     # Check if user exists
     user_data = execute_query("SELECT id FROM profiles WHERE id = %s", (user_id,), fetch_one=True)
     if not user_data:
-        raise HTTPException(status_code=444, detail="User not found")
+        raise HTTPException(status_code=404, detail="User not found")
 
     # Clear current roles and assign new one
     execute_query("DELETE FROM user_roles WHERE user_id = %s", (user_id,))

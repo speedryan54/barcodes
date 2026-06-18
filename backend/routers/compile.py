@@ -1,15 +1,16 @@
 import json
 from fastapi import APIRouter, HTTPException, Depends
-from fastapi.responses import Response
 from pydantic import BaseModel
 
 from engine.config_loader import ConfigLoader
-from engine.compiler import compile_barcode, compile_barcode_png_bytes
+from engine.compiler import compile_barcode
 from engine.validator import ValidationError
 from engine.db import execute_query
 from routers.auth import get_current_user, UserIdentity
 
 router = APIRouter(prefix="/api/compile", tags=["compile"])
+
+COMPILE_COST = 1.00
 
 _loader: ConfigLoader | None = None
 
@@ -37,6 +38,7 @@ def compile_endpoint(req: CompileRequest, current_user: UserIdentity = Depends(g
     Compile an AAMVA barcode from field data.
 
     Returns JSON with SVG string, PNG base64, raw AAMVA string, and metadata.
+    Non-admin users are charged COMPILE_COST only after a successful compile.
     """
     loader = get_loader()
     config = loader.get(req.state.upper())
@@ -47,22 +49,18 @@ def compile_endpoint(req: CompileRequest, current_user: UserIdentity = Depends(g
             detail=f"State '{req.state.upper()}' not supported. Available: {loader.state_codes}",
         )
 
-    # Balance check for non-admin users
-    if not current_user.is_admin():
+    # Balance check for non-admin users (no deduction yet — charge only on success)
+    is_admin = current_user.is_admin()
+    if not is_admin:
         balance_row = execute_query("SELECT amount FROM balances WHERE user_id = %s", (current_user.id,), fetch_one=True)
         balance = float(balance_row[0]) if balance_row else 0.0
-        if balance < 1.00:
+        if balance < COMPILE_COST:
             raise HTTPException(
                 status_code=402,
                 detail="Insufficient balance. Each compilation costs $1.00. Please contact an admin to add balance."
             )
-        # Deduct balance
-        execute_query("UPDATE balances SET amount = amount - 1.00 WHERE user_id = %s", (current_user.id,))
-        execute_query(
-            "INSERT INTO balance_transactions (user_id, amount, type, description) VALUES (%s, -1.00, 'compile_debit', %s)",
-            (current_user.id, f"Barcode compilation for state {req.state.upper()}")
-        )
 
+    # Compile first; a failed compile (validation or otherwise) must never charge the user.
     try:
         result = compile_barcode(
             state_code=req.state.upper(),
@@ -71,14 +69,18 @@ def compile_endpoint(req: CompileRequest, current_user: UserIdentity = Depends(g
             skip_validation=req.skip_validation,
         )
     except ValidationError as e:
-        # Refund on validation error
-        if not current_user.is_admin():
-            execute_query("UPDATE balances SET amount = amount + 1.00 WHERE user_id = %s", (current_user.id,))
-            execute_query(
-                "INSERT INTO balance_transactions (user_id, amount, type, description) VALUES (%s, 1.00, 'compile_refund', %s)",
-                (current_user.id, f"Refund: validation failed for state {req.state.upper()}")
-            )
         raise HTTPException(status_code=422, detail={"errors": e.errors})
+
+    # Deduct balance only after a successful compile.
+    if not is_admin:
+        execute_query(
+            "UPDATE balances SET amount = amount - %s WHERE user_id = %s",
+            (COMPILE_COST, current_user.id),
+        )
+        execute_query(
+            "INSERT INTO balance_transactions (user_id, amount, type, description) VALUES (%s, %s, 'compile_debit', %s)",
+            (current_user.id, -COMPILE_COST, f"Barcode compilation for state {req.state.upper()}")
+        )
 
     # Log to compile history
     try:
@@ -98,55 +100,3 @@ def compile_endpoint(req: CompileRequest, current_user: UserIdentity = Depends(g
         "barcode_width": result.barcode_width,
         "barcode_height": result.barcode_height,
     }
-
-
-@router.post("/download/svg")
-def download_svg(req: CompileRequest, current_user: UserIdentity = Depends(get_current_user)):
-    """Compile and return SVG as a file download."""
-    loader = get_loader()
-    config = loader.get(req.state.upper())
-    if config is None:
-        raise HTTPException(status_code=404, detail=f"State not supported: {req.state}")
-
-    try:
-        result = compile_barcode(
-            state_code=req.state.upper(),
-            field_data=req.fields,
-            config=config,
-            skip_validation=req.skip_validation,
-        )
-    except ValidationError as e:
-        raise HTTPException(status_code=422, detail={"errors": e.errors})
-
-    return Response(
-        content=result.svg,
-        media_type="image/svg+xml",
-        headers={"Content-Disposition": f"attachment; filename=barcode_{req.state.upper()}.svg"},
-    )
-
-
-@router.post("/download/png")
-def download_png(req: CompileRequest, current_user: UserIdentity = Depends(get_current_user)):
-    """Compile and return PNG as a file download."""
-    loader = get_loader()
-    config = loader.get(req.state.upper())
-    if config is None:
-        raise HTTPException(status_code=404, detail=f"State not supported: {req.state}")
-
-    try:
-        errors = []
-        if not req.skip_validation:
-            from engine.validator import validate
-            errors = validate(req.fields, config)
-        if errors:
-            raise ValidationError(errors)
-        png_data = compile_barcode_png_bytes(req.fields, config)
-    except ValidationError as e:
-        raise HTTPException(status_code=422, detail={"errors": e.errors})
-
-    return Response(
-        content=png_data,
-        media_type="image/png",
-        headers={"Content-Disposition": f"attachment; filename=barcode_{req.state.upper()}.png"},
-    )
-
