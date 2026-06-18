@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from engine.config_loader import ConfigLoader
-from routers import states, compile
+from routers import states, compile, auth, admin, drafts, history
 
 # Initialize the config loader
 loader = ConfigLoader()
@@ -15,6 +15,7 @@ loader = ConfigLoader()
 # Inject loader into routers
 states.set_loader(loader)
 compile.set_loader(loader)
+history.set_loader(loader)
 
 # Create FastAPI app
 app = FastAPI(
@@ -47,6 +48,10 @@ app.add_middleware(
 # Register routers
 app.include_router(states.router)
 app.include_router(compile.router)
+app.include_router(auth.router)
+app.include_router(admin.router)
+app.include_router(drafts.router)
+app.include_router(history.router)
 
 
 @app.get("/")

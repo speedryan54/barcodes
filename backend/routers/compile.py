@@ -1,14 +1,13 @@
-"""
-Compile Router — POST /api/compile
-"""
-
-from fastapi import APIRouter, HTTPException
+import json
+from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import Response
 from pydantic import BaseModel
 
 from engine.config_loader import ConfigLoader
 from engine.compiler import compile_barcode, compile_barcode_png_bytes
 from engine.validator import ValidationError
+from engine.db import execute_query
+from routers.auth import get_current_user, UserIdentity
 
 router = APIRouter(prefix="/api/compile", tags=["compile"])
 
@@ -28,12 +27,12 @@ def get_loader() -> ConfigLoader:
 
 class CompileRequest(BaseModel):
     state: str
-    fields: dict[str, str]
+    fields: dict
     skip_validation: bool = False
 
 
 @router.post("")
-def compile_endpoint(req: CompileRequest):
+def compile_endpoint(req: CompileRequest, current_user: UserIdentity = Depends(get_current_user)):
     """
     Compile an AAMVA barcode from field data.
 
@@ -48,6 +47,22 @@ def compile_endpoint(req: CompileRequest):
             detail=f"State '{req.state.upper()}' not supported. Available: {loader.state_codes}",
         )
 
+    # Balance check for non-admin users
+    if not current_user.is_admin():
+        balance_row = execute_query("SELECT amount FROM balances WHERE user_id = %s", (current_user.id,), fetch_one=True)
+        balance = float(balance_row[0]) if balance_row else 0.0
+        if balance < 1.00:
+            raise HTTPException(
+                status_code=402,
+                detail="Insufficient balance. Each compilation costs $1.00. Please contact an admin to add balance."
+            )
+        # Deduct balance
+        execute_query("UPDATE balances SET amount = amount - 1.00 WHERE user_id = %s", (current_user.id,))
+        execute_query(
+            "INSERT INTO balance_transactions (user_id, amount, type, description) VALUES (%s, -1.00, 'compile_debit', %s)",
+            (current_user.id, f"Barcode compilation for state {req.state.upper()}")
+        )
+
     try:
         result = compile_barcode(
             state_code=req.state.upper(),
@@ -56,7 +71,23 @@ def compile_endpoint(req: CompileRequest):
             skip_validation=req.skip_validation,
         )
     except ValidationError as e:
+        # Refund on validation error
+        if not current_user.is_admin():
+            execute_query("UPDATE balances SET amount = amount + 1.00 WHERE user_id = %s", (current_user.id,))
+            execute_query(
+                "INSERT INTO balance_transactions (user_id, amount, type, description) VALUES (%s, 1.00, 'compile_refund', %s)",
+                (current_user.id, f"Refund: validation failed for state {req.state.upper()}")
+            )
         raise HTTPException(status_code=422, detail={"errors": e.errors})
+
+    # Log to compile history
+    try:
+        execute_query(
+            "INSERT INTO barcode_history (user_id, state_code, raw_data, svg_data, fields) VALUES (%s, %s, %s, %s, %s)",
+            (current_user.id, result.state_code, result.raw_aamva, result.svg, json.dumps(req.fields))
+        )
+    except Exception as e:
+        print(f"Error logging compile history: {e}")
 
     return {
         "state_code": result.state_code,
@@ -70,7 +101,7 @@ def compile_endpoint(req: CompileRequest):
 
 
 @router.post("/download/svg")
-def download_svg(req: CompileRequest):
+def download_svg(req: CompileRequest, current_user: UserIdentity = Depends(get_current_user)):
     """Compile and return SVG as a file download."""
     loader = get_loader()
     config = loader.get(req.state.upper())
@@ -95,7 +126,7 @@ def download_svg(req: CompileRequest):
 
 
 @router.post("/download/png")
-def download_png(req: CompileRequest):
+def download_png(req: CompileRequest, current_user: UserIdentity = Depends(get_current_user)):
     """Compile and return PNG as a file download."""
     loader = get_loader()
     config = loader.get(req.state.upper())
@@ -118,3 +149,4 @@ def download_png(req: CompileRequest):
         media_type="image/png",
         headers={"Content-Disposition": f"attachment; filename=barcode_{req.state.upper()}.png"},
     )
+
