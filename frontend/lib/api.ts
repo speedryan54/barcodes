@@ -120,10 +120,6 @@ export async function compileBarcode(
   return res.json();
 }
 
-export function downloadUrl(type: "svg" | "png"): string {
-  return `${API_BASE}/api/compile/download/${type}`;
-}
-
 export async function saveDraft(stateCode: string, fields: Record<string, string>): Promise<void> {
   const headers = await getAuthHeaders();
   const res = await fetch(`${API_BASE}/api/drafts`, {

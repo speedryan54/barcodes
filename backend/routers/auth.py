@@ -1,6 +1,5 @@
 import os
 import jwt
-import base64
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from dotenv import load_dotenv
@@ -19,6 +18,13 @@ if not SUPABASE_URL:
     SUPABASE_URL = "https://xewsfnvafmfqehgtirxq.supabase.co"
 
 SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY") or os.getenv("NEXT_PUBLIC_SUPABASE_ANON_KEY")
+
+# Legacy/symmetric (HS256) projects sign session JWTs with this shared secret.
+# Projects migrated to asymmetric signing keys (ES256/RS256) are verified via JWKS.
+SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET")
+
+# Algorithms verified against the asymmetric public keys served from JWKS.
+ASYMMETRIC_ALGORITHMS = ["ES256", "RS256"]
 
 # Construct JWKS URL
 JWKS_URL = f"{SUPABASE_URL.rstrip('/')}/auth/v1/.well-known/jwks.json"
@@ -41,20 +47,39 @@ class UserIdentity:
 
 def verify_jwt(token: str) -> dict:
     try:
-        header = jwt.get_unverified_header(token)
-        print("Token Header:", header)
-        
-        # Get the signing key from the JWKS client
-        signing_key = jwks_client.get_signing_key_from_jwt(token)
-        
-        # Verify and decode
-        payload = jwt.decode(
-            token,
-            signing_key.key,
-            algorithms=["ES256", "RS256", "HS256"],
-            audience="authenticated"
-        )
+        # Pick the verification key strictly by the token's declared algorithm to
+        # avoid algorithm-confusion attacks (e.g. forging an HS256 token signed
+        # with the public JWKS key). HS256 -> shared secret, ES256/RS256 -> JWKS.
+        alg = jwt.get_unverified_header(token).get("alg")
+
+        if alg == "HS256":
+            if not SUPABASE_JWT_SECRET:
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Server is not configured to verify HS256 tokens",
+                )
+            payload = jwt.decode(
+                token,
+                SUPABASE_JWT_SECRET,
+                algorithms=["HS256"],
+                audience="authenticated",
+            )
+        elif alg in ASYMMETRIC_ALGORITHMS:
+            signing_key = jwks_client.get_signing_key_from_jwt(token)
+            payload = jwt.decode(
+                token,
+                signing_key.key,
+                algorithms=ASYMMETRIC_ALGORITHMS,
+                audience="authenticated",
+            )
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail=f"Unsupported token algorithm: {alg}",
+            )
         return payload
+    except HTTPException:
+        raise
     except jwt.ExpiredSignatureError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -66,8 +91,6 @@ def verify_jwt(token: str) -> dict:
             detail=f"Invalid token: {str(e)}"
         )
     except Exception as e:
-        import traceback
-        traceback.print_exc()
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail=f"Signature verification failed: {str(e)}"
